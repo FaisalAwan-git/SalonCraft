@@ -1,0 +1,463 @@
+// =============================================
+// SalonCraft – Prisma Database Schema
+// =============================================
+// Generator & Datasource Configuration
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================
+// ENUMS
+// =============================================
+
+enum UserRole {
+  SUPER_ADMIN
+  SALON_OWNER
+  STAFF
+  CUSTOMER
+}
+
+enum StaffRole {
+  MANAGER
+  STYLIST
+  BARBER
+  ASSISTANT
+  RECEPTIONIST
+}
+
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum CommissionType {
+  PERCENTAGE
+  FIXED
+}
+
+enum CommissionStatus {
+  PENDING
+  APPROVED
+  PAID
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  ONLINE
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  REFUNDED
+}
+
+enum AppointmentPaymentStatus {
+  PENDING
+  PAID
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMED
+  BOOKING_CANCELLED
+  BOOKING_RESCHEDULED
+  NEW_APPOINTMENT
+  APPOINTMENT_REMINDER
+  SCHEDULE_UPDATED
+  COMMISSION_PAID
+  GENERAL
+}
+
+// =============================================
+// MODELS
+// =============================================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+  firstName    String
+  lastName     String
+  phone        String?
+  avatarUrl    String?
+  isActive     Boolean  @default(true)
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  ownedSalons   Salon[]        @relation("SalonOwner")
+  staffProfiles SalonStaff[]
+  appointments  Appointment[]  @relation("CustomerAppointments")
+  notifications Notification[]
+  reviews       Review[]
+  auditLogs     AuditLog[]
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+model Salon {
+  id            String   @id @default(uuid())
+  ownerId       String
+  name          String
+  slug          String   @unique
+  description   String?
+  phone         String?
+  email         String?
+  address       String?
+  city          String?
+  country       String   @default("Pakistan")
+  logoUrl       String?
+  coverUrl      String?
+  businessHours Json?
+  isActive      Boolean  @default(true)
+  isVerified    Boolean  @default(false)
+  averageRating Float    @default(0)
+  reviewCount   Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  owner           User               @relation("SalonOwner", fields: [ownerId], references: [id])
+  staff           SalonStaff[]
+  services        Service[]
+  appointments    Appointment[]
+  schedules       StaffSchedule[]
+  commissionRules CommissionRule[]
+  commissionRecs  CommissionRecord[]
+  payments        Payment[]
+  notifications   Notification[]     @relation("SalonNotifications")
+  reviews         Review[]
+  auditLogs       AuditLog[]
+
+  @@index([ownerId])
+  @@index([slug])
+  @@index([city])
+  @@map("salons")
+}
+
+model SalonStaff {
+  id             String    @id @default(uuid())
+  salonId        String
+  userId         String
+  staffRole      StaffRole @default(STYLIST)
+  commissionRate Decimal   @default(0) @db.Decimal(5, 2)
+  bio            String?
+  isActive       Boolean   @default(true)
+  hiredAt        DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  salon               Salon                @relation(fields: [salonId], references: [id], onDelete: Cascade)
+  user                User                 @relation(fields: [userId], references: [id])
+  staffServices       StaffService[]
+  appointments        Appointment[]
+  appointmentServices AppointmentService[]
+  schedules           StaffSchedule[]
+  commissionRules     CommissionRule[]
+  commissionRecs      CommissionRecord[]
+  reviews             Review[]
+
+  @@unique([salonId, userId])
+  @@index([salonId])
+  @@index([userId])
+  @@map("salon_staff")
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  salonId         String
+  name            String
+  description     String?
+  price           Decimal  @db.Decimal(10, 2)
+  durationMinutes Int
+  category        String?
+  imageUrl        String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  salon              Salon                @relation(fields: [salonId], references: [id], onDelete: Cascade)
+  staffServices      StaffService[]
+  appointments       Appointment[]
+  commissionRules    CommissionRule[]
+  AppointmentService AppointmentService[]
+
+  @@index([salonId])
+  @@index([category])
+  @@map("services")
+}
+
+model StaffService {
+  id                 String   @id @default(uuid())
+  staffId            String
+  serviceId          String
+  commissionOverride Decimal? @db.Decimal(5, 2)
+  createdAt          DateTime @default(now())
+
+  // Relations
+  staff   SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  service Service    @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, serviceId])
+  @@index([staffId])
+  @@index([serviceId])
+  @@map("staff_services")
+}
+
+model Appointment {
+  id            String                   @id @default(uuid())
+  salonId       String
+  customerId    String
+  staffId       String
+  serviceId     String
+  startTime     DateTime
+  endTime       DateTime
+  status        AppointmentStatus        @default(PENDING)
+  paymentStatus AppointmentPaymentStatus @default(PENDING)
+  totalAmount   Decimal                  @db.Decimal(10, 2)
+  notes         String?
+  cancelledAt   DateTime?
+  cancelReason  String?
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+
+  // Relations
+  salon               Salon                @relation(fields: [salonId], references: [id])
+  customer            User                 @relation("CustomerAppointments", fields: [customerId], references: [id])
+  staff               SalonStaff           @relation(fields: [staffId], references: [id])
+  service             Service              @relation(fields: [serviceId], references: [id])
+  commissionRecord    CommissionRecord?
+  payment             Payment?
+  review              Review?
+  appointmentServices AppointmentService[]
+
+  @@index([salonId])
+  @@index([customerId])
+  @@index([staffId])
+  @@index([startTime])
+  @@index([status])
+  @@map("appointments")
+}
+
+model AppointmentService {
+  id              String   @id @default(uuid())
+  appointmentId   String
+  serviceId       String
+  name            String
+  price           Decimal  @db.Decimal(10, 2)
+  durationMinutes Int
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  appointment  Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  service      Service     @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  SalonStaff   SalonStaff? @relation(fields: [salonStaffId], references: [id])
+  salonStaffId String?
+
+  @@unique([appointmentId, serviceId])
+  @@index([serviceId])
+  @@map("appointment_services")
+}
+
+model StaffSchedule {
+  id          String    @id @default(uuid())
+  staffId     String
+  salonId     String
+  dayOfWeek   DayOfWeek
+  startTime   String
+  endTime     String
+  isAvailable Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  staff SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  salon Salon      @relation(fields: [salonId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, dayOfWeek])
+  @@index([staffId])
+  @@index([salonId])
+  @@map("staff_schedules")
+}
+
+model CommissionRule {
+  id        String         @id @default(uuid())
+  salonId   String
+  staffId   String?
+  serviceId String?
+  type      CommissionType @default(PERCENTAGE)
+  value     Decimal        @db.Decimal(10, 2)
+  isActive  Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  // Relations
+  salon   Salon       @relation(fields: [salonId], references: [id], onDelete: Cascade)
+  staff   SalonStaff? @relation(fields: [staffId], references: [id])
+  service Service?    @relation(fields: [serviceId], references: [id])
+
+  @@index([salonId])
+  @@index([staffId])
+  @@map("commission_rules")
+}
+
+model CommissionRecord {
+  id               String           @id @default(uuid())
+  appointmentId    String           @unique
+  staffId          String
+  salonId          String
+  serviceAmount    Decimal          @db.Decimal(10, 2)
+  commissionRate   Decimal          @db.Decimal(5, 2)
+  commissionAmount Decimal          @db.Decimal(10, 2)
+  salonRevenue     Decimal          @db.Decimal(10, 2)
+  status           CommissionStatus @default(PENDING)
+  calculatedAt     DateTime         @default(now())
+  approvedAt       DateTime?
+  paidAt           DateTime?
+  notes            String?
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  staff       SalonStaff  @relation(fields: [staffId], references: [id])
+  salon       Salon       @relation(fields: [salonId], references: [id])
+
+  @@index([staffId])
+  @@index([salonId])
+  @@index([status])
+  @@index([calculatedAt])
+  @@map("commission_records")
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  appointmentId String        @unique
+  salonId       String
+  amount        Decimal       @db.Decimal(10, 2)
+  method        PaymentMethod @default(CASH)
+  status        PaymentStatus @default(PENDING)
+  referenceId   String?
+  notes         String?
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  salon       Salon       @relation(fields: [salonId], references: [id])
+
+  @@index([salonId])
+  @@index([status])
+  @@map("payments")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  salonId   String?
+  title     String
+  message   String
+  type      NotificationType @default(GENERAL)
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  metadata  Json?
+  createdAt DateTime         @default(now())
+
+  // Relations
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  salon Salon? @relation("SalonNotifications", fields: [salonId], references: [id])
+
+  @@index([userId])
+  @@index([isRead])
+  @@map("notifications")
+}
+
+model Review {
+  id             String    @id @default(uuid())
+  appointmentId  String    @unique
+  customerId     String
+  salonId        String
+  staffId        String?
+  rating         Int       @db.SmallInt
+  comment        String?
+  isPublic       Boolean   @default(true)
+  ownerReply     String?
+  ownerRepliedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  customer    User        @relation(fields: [customerId], references: [id])
+  salon       Salon       @relation(fields: [salonId], references: [id])
+  staff       SalonStaff? @relation(fields: [staffId], references: [id])
+
+  @@index([salonId])
+  @@index([customerId])
+  @@map("reviews")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  salonId   String?
+  action    String
+  entity    String?
+  entityId  String?
+  metadata  Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  // Relations
+  user  User?  @relation(fields: [userId], references: [id])
+  salon Salon? @relation(fields: [salonId], references: [id])
+
+  @@index([userId])
+  @@index([salonId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

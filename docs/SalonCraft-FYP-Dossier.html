@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalonCraft — Final Year Project Dossier</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #111111;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 20mm 22mm 20mm 22mm;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 10mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10.5pt;
+    color: #222222;
+  }
+  /* Cover Page */
+  .cover-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6mm;
+  }
+  .cover-univ {
+    font-size: 13.5pt;
+    font-weight: bold;
+    color: #1B365D;
+    letter-spacing: 0.4px;
+    margin: 0;
+  }
+  .cover-dept {
+    font-size: 11.5pt;
+    color: #2C5E8A;
+    margin: 3px 0 0 0;
+  }
+  .cover-center {
+    text-align: center;
+    margin-top: 46mm;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: bold;
+    color: #1B365D;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+  }
+  .cover-subtitle {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #2C5E8A;
+    margin: 0 0 28px 0;
+  }
+  .cover-kind {
+    font-size: 14.5pt;
+    font-weight: bold;
+    color: #111111;
+    margin: 0;
+  }
+  .cover-meta {
+    margin: 38mm auto 0 auto;
+    width: 118mm;
+    border-collapse: collapse;
+    font-size: 11.5pt;
+  }
+  .cover-meta td {
+    padding: 5px 8px;
+    vertical-align: top;
+    border: none;
+  }
+  .cover-meta td.label {
+    font-weight: bold;
+    text-align: right;
+    width: 44mm;
+    padding-right: 12px;
+  }
+  .cover-meta td.value {
+    text-align: left;
+  }
+  /* Headings */
+  h1.front-title {
+    text-align: center;
+    font-size: 16pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 4mm 0 8mm 0;
+  }
+  h1.chapter-title {
+    text-align: center;
+    font-size: 16pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 2mm 0 7mm 0;
+  }
+  h2.section-title {
+    font-size: 12.5pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 12pt 0 5pt 0;
+  }
+  h3.subsection-title {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 9pt 0 3pt 0;
+  }
+  p {
+    margin: 0 0 7pt 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 3pt 0 7pt 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+  }
+  /* Tables */
+  table.academic {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5pt 0 8pt 0;
+    font-size: 9.2pt;
+    line-height: 1.32;
+  }
+  table.academic.compact {
+    font-size: 8.2pt;
+    line-height: 1.24;
+  }
+  table.academic th {
+    background-color: #DCE6F1;
+    border: 0.7pt solid #7A8FA6;
+    padding: 4.5pt 6pt;
+    text-align: left;
+    font-weight: bold;
+    color: #000000;
+  }
+  table.academic td {
+    border: 0.7pt solid #8A96A3;
+    padding: 3.8pt 6pt;
+    vertical-align: top;
+    text-align: left;
+  }
+  .table-caption {
+    text-align: center;
+    font-weight: bold;
+    font-size: 9.8pt;
+    margin: 8pt 0 3pt 0;
+  }
+  .figure-wrap {
+    text-align: center;
+    margin: 7pt 0 4pt 0;
+  }
+  .figure-wrap svg {
+    max-width: 100%;
+    height: auto;
+    border: 0.6pt solid #D0D7DE;
+    background: #FFFFFF;
+  }
+  .figure-caption {
+    text-align: center;
+    font-weight: bold;
+    font-size: 9.8pt;
+    margin: 3pt 0 8pt 0;
+  }
+  /* TOC / LOT / LOF */
+  .toc-list {
+    font-size: 9.6pt;
+    line-height: 1.42;
+  }
+  .toc-row {
+    display: flex;
+    align-items: baseline;
+    margin: 1px 0;
+  }
+  .toc-row.major {
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  .toc-row.sub {
+    padding-left: 16px;
+  }
+  .toc-row.subsub {
+    padding-left: 32px;
+    font-size: 9pt;
+  }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted #666666;
+    margin: 0 5px;
+    min-width: 12px;
+    transform: translateY(-2px);
+  }
+  .toc-page {
+    min-width: 18px;
+    text-align: right;
+  }
+  /* Code & Tree blocks */
+  pre.tree {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.4pt;
+    line-height: 1.28;
+    background: #F8FAFC;
+    border: 0.7pt solid #CBD5E1;
+    padding: 7pt 9pt;
+    margin: 4pt 0 7pt 0;
+    white-space: pre;
+    overflow: hidden;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    background: #F1F5F9;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .sig-line {
+    margin-top: 14mm;
+    font-weight: bold;
+    font-size: 11pt;
+  }
+  .sig-line span {
+    display: inline-block;
+    border-bottom: 0.9pt solid #222222;
+    width: 78mm;
+    margin-left: 6px;
+  }
+  .note-box {
+    background: #F4F7FB;
+    border-left: 3pt solid #1B365D;
+    padding: 6pt 9pt;
+    margin: 6pt 0;
+    font-size: 9.4pt;
+  }
+  .keywords {
+    margin-top: 10pt;
+    font-size: 10.5pt;
+  }
+  .muted {
+    font-style: italic;
+    font-size: 9.2pt;
+    color: #333333;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="cover-header">
+    
+<svg width="76" height="76" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1B365D" stroke-width="5"/>
+  <path d="M 14 50 A 36 36 0 0 1 86 50" fill="none" stroke="#B22222" stroke-width="7"/>
+  <path d="M 14 50 A 36 36 0 0 0 86 50" fill="none" stroke="#1B365D" stroke-width="7"/>
+  <circle cx="50" cy="50" r="28" fill="#FFFFFF" stroke="#1B5E20" stroke-width="2.5"/>
+  <text x="50" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#B22222">★  ★  ★</text>
+  <text x="50" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#1B5E20">PTUT</text>
+  <text x="50" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1B365D">TECH UNIV</text>
+</svg>
+    <div>
+      <p class="cover-univ">PUNJAB TIANJIN UNIVERSITY OF TECHNOLOGY</p>
+      <p class="cover-dept">Department of Software Engineering Technology</p>
+    </div>
+  </div>
+  <div class="cover-center">
+    <h1 class="cover-title">SalonCraft</h1>
+    <p class="cover-subtitle">All-in-One Booking, Staff Scheduling &amp; Commission App</p>
+    <p class="cover-kind">Final Year Project Report</p>
+  </div>
+  <table class="cover-meta">
+    <tr><td class="label">Submitted by:</td><td class="value">Faisal Javed</td></tr>
+    <tr><td class="label">Roll No.:</td><td class="value">24-ST-060(B)</td></tr>
+    <tr><td class="label">Semester:</td><td class="value">Fall 2024</td></tr>
+    <tr><td class="label">Department:</td><td class="value">Software Engineering Technology</td></tr>
+    <tr><td class="label">Supervisor:</td><td class="value">Dr. Zaigham Mushtaq</td></tr>
+    <tr><td class="label">Submission date:</td><td class="value">December 2026</td></tr>
+  </table>
+</div>
+<div class="page">
+  <h1 class="front-title">Certificate</h1>
+  <p>This is to certify that the Final Year Project entitled <strong>"SalonCraft: All-in-One Booking, Staff Scheduling &amp; Commission App"</strong> has been prepared by <strong>Faisal Javed</strong>, Roll Number <strong>24-ST-060(B)</strong>, Department of Software Engineering Technology, Punjab Tianjin University of Technology.</p>
+  <p>This dossier presents the project requirements, system architecture, database design, full-stack implementation, testing, security measures, CI/CD pipelines, and cloud deployment configuration. It is submitted for academic evaluation and final project defense.</p>
+  <div class="sig-line">Supervisor Signature:<span></span></div>
+  <div class="sig-line">Head of Department:<span></span></div>
+  <div class="sig-line">External Examiner:<span></span></div>
+<div class="page-footer">i</div></div>
+<div class="page">
+  <h1 class="front-title">Declaration</h1>
+  <p>I declare that this report describes the work completed for the <strong>SalonCraft</strong> project. The documentation, architectural diagrams, database schema, API catalogue, and implementation details presented in this dossier are derived from the actual project source code and weekly progress deliverables (Weeks 1–11).</p>
+  <p>I understand that all live deployment, automated test execution, code coverage, and performance claims should be supported by actual command outputs and demonstration evidence during the final project defense.</p>
+  <div class="sig-line">Student Signature:<span></span></div>
+  <div class="sig-line">Date:<span></span></div>
+<div class="page-footer">ii</div></div>
+<div class="page">
+  <h1 class="front-title">Acknowledgements</h1>
+  <p>First of all, I am thankful to Almighty Allah for giving me the strength, patience, and ability to complete this Final Year Project and dossier.</p>
+  <p>I would like to express my sincere gratitude to my project supervisor, <strong>Dr. Zaigham Mushtaq (Sir Zaigham)</strong>, for his continuous guidance, constructive feedback, and valuable suggestions throughout the development of SalonCraft.</p>
+  <p>I am also grateful to the faculty and administration of the <strong>Department of Software Engineering Technology</strong> at <strong>Punjab Tianjin University of Technology</strong> for providing a supportive academic environment and learning resources.</p>
+  <p>Finally, I would like to thank my family and friends for their unwavering encouragement, support, and motivation during every phase of this project.</p>
+<div class="page-footer">iii</div></div>
+<div class="page">
+  <h1 class="front-title">Abstract</h1>
+  <p><strong>SalonCraft</strong> (All-in-One Booking, Staff Scheduling &amp; Commission App) is a full-stack, multi-tenant web application developed to digitize and streamline the daily operations of independent salons, spas, and barbershops, with a focus on emerging markets such as Pakistan.</p>
+  <p>Traditionally, salon owners manage appointments through paper diaries, phone calls, and WhatsApp threads, while calculating staff commissions manually at month-end. These disconnected processes lead to double bookings, missed appointments, high no-show rates, payroll disputes, and an absence of actionable business insights.</p>
+  <p>SalonCraft provides a centralized digital platform serving four user roles: Customers can discover salons and book conflict-free appointments online; Staff Members can view assigned schedules and track earnings; Salon Owners can manage services, staff shifts, POS payments, hierarchical commission rules, reviews, and analytics; and Super Administrators oversee global platform tenants and users.</p>
+  <p>The platform is built using <strong>React 18</strong>, <strong>Vite</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>, and <strong>Radix UI</strong> on the frontend, <strong>Node.js 20</strong> and <strong>Express.js</strong> on the backend, and <strong>PostgreSQL 16</strong> via <strong>Prisma ORM</strong>. Financial calculations use <strong>Decimal.js</strong> for arbitrary-precision accuracy. Additional capabilities include dual-token JWT authentication with RBAC, Zod validation, in-app notifications, SMTP password reset, Cloudinary media integration, a rate-limited <strong>Google Gemini 2.5 Flash</strong> AI assistant with safe fallback handling, Jest unit tests, GitHub Actions CI workflows, and Vercel/Render deployment blueprints.</p>
+  <p class="keywords"><strong>Keywords:</strong> Salon Management, Multi-Tenant SaaS, Appointment Scheduling, Commission Engine, Decimal.js, React, Express.js, PostgreSQL, Prisma ORM, Role-Based Access Control, Google Gemini AI.</p>
+<div class="page-footer">iv</div></div>
+<div class="page">
+  <h1 class="front-title">Table of Contents</h1>
+  <div class="toc-list"><div class="toc-row major"><span>Chapter 1: Introduction</span><span class="toc-dots"></span><span class="toc-page">1</span></div><div class="toc-row sub"><span>1.1 Background</span><span class="toc-dots"></span><span class="toc-page">1</span></div><div class="toc-row sub"><span>1.2 Problem Statement</span><span class="toc-dots"></span><span class="toc-page">1</span></div><div class="toc-row sub"><span>1.3 Project Objectives</span><span class="toc-dots"></span><span class="toc-page">1</span></div><div class="toc-row sub"><span>1.4 Project Scope</span><span class="toc-dots"></span><span class="toc-page">2</span></div><div class="toc-row sub"><span>1.5 Intended Users</span><span class="toc-dots"></span><span class="toc-page">2</span></div><div class="toc-row sub"><span>1.6 Report Organization</span><span class="toc-dots"></span><span class="toc-page">2</span></div><div class="toc-row major"><span>Chapter 2: Literature Review and Project Context</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row sub"><span>2.1 Existing System</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row sub"><span>2.2 Proposed System</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row sub"><span>2.3 Technology Selection</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row sub"><span>2.4 Rationale for the Proposed System</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row sub"><span>2.5 Project Contribution</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row major"><span>Chapter 3: Software Requirements Specification</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row sub"><span>3.1 Requirements Gathering</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row sub"><span>3.2 Functional Requirements</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row sub"><span>3.3 Non-Functional Requirements</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row sub"><span>3.4 Appointment and Commission Status Lifecycles</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row sub"><span>3.5 Main Use Cases</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row sub"><span>3.6 External Interface Requirements</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row major"><span>Chapter 4: System Design</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row sub"><span>4.1 System Architecture</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row sub"><span>4.2 Data Flow Diagram (DFD)</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row subsub"><span>4.2.1 DFD Level 0 (Context Diagram)</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row subsub"><span>4.2.2 DFD Level 1</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row sub"><span>4.3 System Boundaries</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row sub"><span>4.4 Database Design</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row major"><span>Chapter 5: System Implementation</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row sub"><span>5.1 Technology Stack</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row sub"><span>5.2 Development Environment</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row subsub"><span>5.2.1 Repository Structure</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row sub"><span>5.3 Authentication and Authorization</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row sub"><span>5.4 Salon and Service Management Module</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row sub"><span>5.5 Staff Scheduling and Appointment Booking Module</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row sub"><span>5.6 Commission Calculation Engine</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row sub"><span>5.7 Input Validation</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.8 Media Storage (Cloudinary) & External Integrations</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.9 Email and In-App Notifications</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.10 Google Gemini AI Assistant Module</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.11 Dashboard, Payments, and Analytics Reporting</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.12 User Interface and UX Polish</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row sub"><span>5.13 Deployment Configuration</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row sub"><span>5.14 CI/CD Pipeline</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row sub"><span>5.15 Health Monitoring</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row major"><span>Chapter 6: Testing and Security</span><span class="toc-dots"></span><span class="toc-page">16</span></div></div>
+<div class="page-footer">v</div></div>
+<div class="page">
+  <div class="toc-list" style="margin-top:6mm;"><div class="toc-row sub"><span>6.1 Testing Introduction</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.2 Testing Strategy</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.3 Unit Testing</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.4 Integration Testing</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.5 Manual Testing</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.6 Test Coverage & Verification Status</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.7 Security Implementation</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.8 Security Review & Static Checks</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row sub"><span>6.9 Testing Limitations</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row major"><span>Chapter 7: Results and Discussion</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row sub"><span>7.1 Project Results</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row sub"><span>7.2 Achievement of Project Objectives</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row sub"><span>7.3 Discussion</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row sub"><span>7.4 Project Limitations</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row major"><span>Chapter 8: Conclusion and Future Work</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row sub"><span>8.1 Conclusion</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row sub"><span>8.2 Future Work</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row sub"><span>8.3 Final Project Defense Plan</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row major"><span>Appendices</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row major"><span>Appendix A: Project Progress Summary</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row sub"><span>A.1 Requirements and Planning</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row sub"><span>A.2 System Design</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row sub"><span>A.3 Development Progress</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row sub"><span>A.4 Additional Development</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row sub"><span>A.5 Testing and Deployment</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row major"><span>Appendix B: System Architecture and API Documentation</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row sub"><span>B.1 Main System Modules</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row sub"><span>B.2 API Endpoint Catalogue</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row major"><span>Appendix C: Database Schema</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row sub"><span>C.1 Main Database Tables</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row sub"><span>C.2 Database Relationships</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row sub"><span>C.3 Database Indexing</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row sub"><span>C.4 Data Storage</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row major"><span>Appendix D: Testing Reports</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row sub"><span>D.1 Functional Test Scenarios</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row sub"><span>D.2 Automated Unit Testing (Jest)</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row sub"><span>D.3 Security Verification</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row major"><span>Appendix E: User Manual</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row sub"><span>E.1 Customer Guide</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row sub"><span>E.2 Salon Owner / Manager Guide</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row sub"><span>E.3 Staff Member Guide</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row sub"><span>E.4 Super Administrator Guide</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row major"><span>Appendix F: Weekly Project Progress Summary</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row major"><span>Appendix G: Source Code and Online Resources</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row major"><span>Appendix H: AI-Assistance Disclosure</span><span class="toc-dots"></span><span class="toc-page">25</span></div></div>
+<div class="page-footer">vi</div></div>
+<div class="page">
+  <h1 class="front-title">List of Tables</h1>
+  <div class="toc-list"><div class="toc-row"><span>Table 2.1: Technologies Used in SalonCraft</span><span class="toc-dots"></span><span class="toc-page">3</span></div><div class="toc-row"><span>Table 3.1: Appointment and Commission Status Lifecycles</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row"><span>Table 3.2: Main Use Cases</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row"><span>Table 5.1: Deployment Configuration</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row"><span>Table 7.1: Achievement of Project Objectives</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row"><span>Table B.1: System Modules</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row"><span>Table B.2: Representative API Endpoint Catalogue</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row"><span>Table C.1: Database Tables (Prisma Models)</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row"><span>Table C.2: Database Relationships</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row"><span>Table D.1: Functional Test Scenarios</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row"><span>Table D.2: Security Verification Matrix</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row"><span>Table F.1: Weekly Development Summary</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row"><span>Table G.1: Project Resources</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row"><span>Table H.1: AI Assistance by Task</span><span class="toc-dots"></span><span class="toc-page">25</span></div></div>
+<div class="page-footer">vii</div></div>
+<div class="page">
+  <h1 class="front-title">List of Figures</h1>
+  <div class="toc-list"><div class="toc-row"><span>Figure 3.1: Use Case Diagram of SalonCraft</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row"><span>Figure 4.1: Three-Tier System Architecture of SalonCraft</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row"><span>Figure 4.2: Data Flow Diagram Level 0 (Context Diagram)</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row"><span>Figure 4.3: Data Flow Diagram Level 1</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row"><span>Figure 4.4: Entity Relationship Diagram of SalonCraft</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row"><span>Figure 5.1: Repository Structure of SalonCraft (Part 1 of 2)</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row"><span>Figure 5.2: Repository Structure of SalonCraft (Part 2 of 2)</span><span class="toc-dots"></span><span class="toc-page">12</span></div></div>
+<div class="page-footer">viii</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 1: Introduction</h1>
+  <h2 class="section-title">1.1 Background</h2>
+  <p>The personal grooming, beauty, and barbershop sector is a rapidly growing, service-intensive industry in Pakistan and other emerging markets. Despite serving millions of customers every week, the majority of independent salons—ranging from single-chair barbershops to multi-staff beauty lounges—continue to rely on paper appointment registers, phone calls, informal WhatsApp chats, and manual notebooks for day-to-day operations.</p>
+  <p>Managing appointments, staff shifts, service pricing, and monthly staff commissions manually creates significant friction as a business grows. Double bookings, forgotten appointments, no-shows, and payroll calculation disputes directly reduce revenue and damage customer trust.</p>
+  <p><strong>SalonCraft</strong> (All-in-One Booking, Staff Scheduling &amp; Commission App) is developed as a full-stack, multi-tenant web application to solve these problems through a single centralized digital platform. Customers can discover salons and book appointments online with real-time slot availability. Salon owners can manage services, staff schedules, payments, commissions, and business analytics. Staff members can view assigned appointments and track earnings, while a Super Administrator oversees platform tenants and users.</p>
+
+  <h2 class="section-title">1.2 Problem Statement</h2>
+  <p>Traditional salon and barbershop workflows are fragmented across disconnected communication channels and manual ledgers. Common operational problems include:</p>
+  <ul>
+    <li><strong>Double bookings:</strong> Bookings accepted across phone calls, WhatsApp, and walk-ins lack a single real-time calendar, causing overlapping client assignments.</li>
+    <li><strong>Missed appointments and no-shows:</strong> Verbal or unlogged bookings and the absence of automated reminders lead to missed slots and lost revenue.</li>
+    <li><strong>Manual commission calculations:</strong> Owners spend hours computing variable percentage or fixed staff commissions by hand, leading to arithmetic errors and staff disputes.</li>
+    <li><strong>No real-time staff availability visibility:</strong> Customers cannot verify whether a preferred stylist or barber is on shift before visiting the salon.</li>
+    <li><strong>Lack of centralized business records:</strong> Service histories, customer preferences, and revenue trends are not captured digitally, preventing data-driven decisions.</li>
+    <li><strong>High cost and poor local fit of existing tools:</strong> International platforms charge USD-based subscriptions and are not tailored for small Pakistani salons operating in PKR.</li>
+  </ul>
+  <p>SalonCraft addresses these challenges by providing a unified, affordable, mobile-responsive SaaS platform anchored in Pakistani Rupee (PKR) workflows.</p>
+
+  <h2 class="section-title">1.3 Project Objectives</h2>
+  <p>The main objectives of SalonCraft are:</p>
+  <ol>
+    <li>To provide a 24/7 online portal where customers can discover salons and book appointments with real-time, conflict-free slot generation.</li>
+    <li>To centralize multi-tenant salon, service catalogue, staff, appointment, and payment records inside a normalized PostgreSQL database.</li>
+    <li>To enforce role-based access control (RBAC) across Customers, Staff Members, Salon Owners, and Super Administrators.</li>
+    <li>To enable salon owners to configure weekly staff schedules and assign qualified services with optional commission overrides.</li>
+    <li>To automate staff commission calculations using arbitrary-precision decimal arithmetic (<code>Decimal.js</code>) with hierarchical rule resolution and idempotency.</li>
+  </ol>
+  <div class="page-footer">1</div></div>
+<div class="page">
+  <ol start="6">
+    <li>To provide transparent appointment status tracking and in-app notifications for customers, staff, and owners.</li>
+    <li>To record point-of-sale (POS) payments across cash, card, online, and bank-transfer methods and support refunds.</li>
+    <li>To offer business analytics dashboards (revenue charts, top services, and staff performance) for salon owners.</li>
+    <li>To integrate a context-aware Google Gemini AI assistant for customer support and beauty recommendations with safe fallback behavior.</li>
+    <li>To establish automated CI workflows, unit testing for financial logic, security hardening, and cloud deployment blueprints (Vercel and Render).</li>
+  </ol>
+
+  <h2 class="section-title">1.4 Project Scope</h2>
+  <p>SalonCraft focuses on digitizing core operational workflows for independent salons, spas, and barbershops under a shared-schema multi-tenant architecture. The implemented system scope covers:</p>
+  <ul>
+    <li>User registration, authentication, JWT access/refresh token rotation, and password reset workflows.</li>
+    <li>Multi-tenant salon onboarding, public salon discovery, service catalogues, and customer reviews with owner replies.</li>
+    <li>Staff profile management, weekly shift scheduling (Monday–Sunday), and staff-to-service assignments.</li>
+    <li>Real-time conflict-free slot generation, appointment booking, cancellation, and full status lifecycle management.</li>
+    <li>Hierarchical commission rules, automated calculation upon appointment completion, approval, and payout tracking.</li>
+    <li>Payment recording, refund handling, in-app notifications, and audit logging.</li>
+    <li>Owner analytics dashboards, Super Admin platform console, and Google Gemini AI chat widget.</li>
+  </ul>
+  <p>The current project scope does <strong>not</strong> include native Android or iOS mobile applications, live payment-gateway settlement (e.g., JazzCash/EasyPaisa/Stripe webhooks), automated SMS reminders via Twilio, inventory/product retail stock tracking, or biometric staff attendance.</p>
+
+  <h2 class="section-title">1.5 Intended Users</h2>
+  <p>SalonCraft serves four distinct user roles, each scoped by strict role-based permissions:</p>
+  <ul>
+    <li><strong>Customers:</strong> Discover public salons, inspect services and ratings, book or cancel appointments, view booking history, submit reviews, receive notifications, and chat with the AI assistant.</li>
+    <li><strong>Staff Members (Stylists / Barbers / Managers):</strong> Access personal dashboards showing daily schedules and assigned appointments, update appointment statuses, and monitor personal commission records.</li>
+    <li><strong>Salon Owners / Managers:</strong> Create and manage salon profiles, configure services and staff schedules, oversee appointments, record payments and refunds, manage commission rules and payouts, reply to reviews, and analyze revenue dashboards.</li>
+    <li><strong>Super Administrators:</strong> Monitor global platform statistics, manage registered salons and user accounts, verify or suspend tenants, and maintain platform compliance.</li>
+  </ul>
+
+  <h2 class="section-title">1.6 Report Organization</h2>
+  <p>This dossier is organized into eight main chapters followed by supporting appendices (A through H). Chapter 1 introduces the project background, problem statement, objectives, scope, and users. Chapter 2 reviews existing approaches and technology selection. Chapter 3 documents the Software Requirements Specification (SRS). Chapter 4 presents system architecture, DFDs, boundaries, and database design. Chapter 5 details implementation, deployment, and CI/CD. Chapter 6 covers testing and security. Chapter 7 discusses results and limitations. Chapter 8 provides the conclusion, future work, and final defense plan. Appendices document project progress, APIs, database schema, testing reports, user manual, weekly milestones, resources, and AI-assistance disclosure.</p>
+  <div class="page-footer">2</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 2: Literature Review and Project Context</h1>
+  <h2 class="section-title">2.1 Existing System</h2>
+  <p>In traditional salon and barbershop operations, appointments are recorded in paper diaries or informal messaging threads such as WhatsApp and phone calls. Staff shifts are communicated verbally, and month-end commissions are calculated manually from handwritten service tallies.</p>
+  <p>Commercial international platforms such as Fresha, Vagaro, and StyleSeat digitize salon bookings for Western markets. However, their USD-based subscription fees, payment-processing dependencies, and complex onboarding make them poorly suited for independent Pakistani salons operating primarily in PKR and cash/bank-transfer workflows.</p>
+
+  <h2 class="section-title">2.2 Proposed System</h2>
+  <p>SalonCraft provides a unified, web-based, multi-tenant SaaS platform designed specifically for salons and barbershops. Customers browse services and book time slots calculated dynamically from staff schedules and existing bookings. Salon owners configure services, staff, commission rules, and pricing in PKR, while completed appointments automatically trigger exact decimal commission records. Built-in analytics, in-app notifications, and an optional Google Gemini AI assistant complete the operational workflow.</p>
+
+  <h2 class="section-title">2.3 Technology Selection</h2>
+  <div class="table-caption">Table 2.1: Technologies Used in SalonCraft</div>
+  <table class="academic">
+    <thead><tr><th style="width:28%;">Technology</th><th style="width:30%;">Layer</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>React 18 &amp; Vite</td><td>Frontend</td><td>Single-page application UI and fast production bundling</td></tr>
+      <tr><td>TypeScript 5.x</td><td>Frontend &amp; Backend</td><td>Static typing across API, services, and UI components</td></tr>
+      <tr><td>Tailwind CSS &amp; Radix UI</td><td>Frontend Styling</td><td>Responsive design system and accessible UI primitives</td></tr>
+      <tr><td>Recharts</td><td>Data Visualization</td><td>Revenue, top-services, and staff performance charts</td></tr>
+      <tr><td>Node.js 20 &amp; Express.js</td><td>Backend API</td><td>RESTful application server under <code>/api/v1</code></td></tr>
+      <tr><td>PostgreSQL 16 &amp; Prisma ORM</td><td>Database</td><td>Normalized relational storage, migrations, and safe queries</td></tr>
+      <tr><td>JWT &amp; bcryptjs</td><td>Authentication</td><td>Short-lived access tokens, rotating refresh tokens, password hashing</td></tr>
+      <tr><td>Zod</td><td>Validation</td><td>Runtime request schema validation on backend and forms</td></tr>
+      <tr><td>Decimal.js</td><td>Financial Engine</td><td>Arbitrary-precision commission and revenue arithmetic</td></tr>
+      <tr><td>Google Gemini API</td><td>AI Integration</td><td>Conversational assistant (<code>gemini-2.5-flash</code>) with fallback</td></tr>
+      <tr><td>Cloudinary &amp; Nodemailer</td><td>Cloud Services</td><td>Media asset storage and SMTP password-reset emails</td></tr>
+      <tr><td>Jest &amp; Supertest</td><td>Testing</td><td>Automated unit testing and coverage collection</td></tr>
+      <tr><td>Vercel, Render &amp; GitHub Actions</td><td>Deployment &amp; CI</td><td>Frontend CDN hosting, backend API/DB hosting, CI pipelines</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">2.4 Rationale for the Proposed System</h2>
+  <p>A decoupled React + Express + PostgreSQL architecture separates presentation, business logic, and persistence, improving maintainability and enabling independent deployment on zero-cost or starter cloud tiers. Using <code>Decimal.js</code> eliminates floating-point rounding defects in financial payroll records, while shared-schema multi-tenancy via <code>salonId</code> enables onboarding multiple independent salons on a single database instance.</p>
+
+  <h2 class="section-title">2.5 Project Contribution</h2>
+  <p>SalonCraft contributes a locally relevant, PKR-ready digital management platform that bridges the gap between manual salon ledgers and expensive foreign SaaS tools. It combines conflict-free scheduling, deterministic hierarchical commission accounting, role-scoped dashboards, and safe AI assistance in a cohesive full-stack TypeScript codebase.</p>
+  <div class="page-footer">3</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 3: Software Requirements Specification</h1>
+  <h2 class="section-title">3.1 Requirements Gathering</h2>
+  <p>Project requirements were formalized during Week 1 (personas and problem statement) and Week 2 (IEEE Std 830-1998 compliant SRS). The specification defines system scope, user classes, functional requirements, non-functional quality attributes, status lifecycles, use cases, and traceability to source modules.</p>
+
+  <h2 class="section-title">3.2 Functional Requirements</h2>
+  <p><strong>FR-01: User Registration and Login</strong> — The system shall allow customers and salon owners to register with unique emails and authenticate using bcrypt-hashed passwords, receiving short-lived JWT access tokens (15m) and rotating refresh tokens (7d).</p>
+  <p><strong>FR-02: Role-Based Access Control (RBAC)</strong> — The system shall enforce role checks across <code>SUPER_ADMIN</code>, <code>SALON_OWNER</code>, <code>STAFF</code>, and <code>CUSTOMER</code>, returning HTTP 401 or 403 for unauthorized requests.</p>
+  <p><strong>FR-03: Password Reset Flow</strong> — The system shall allow users to request password resets via SMTP/Nodemailer and reset passwords using validated tokens.</p>
+  <p><strong>FR-04: Multi-Tenant Salon Management</strong> — Salon owners shall create and update salon profiles (name, slug, city, contact details, business hours). Every operational entity shall be scoped by <code>salonId</code>.</p>
+  <p><strong>FR-05: Service Catalogue Management</strong> — Owners shall create, read, update, and soft-delete salon services with PKR pricing, duration in minutes, and category grouping.</p>
+  <p><strong>FR-06: Staff Management and Scheduling</strong> — Owners shall onboard staff members with roles and base commission rates, assign qualified services (<code>StaffService</code>), and configure weekly operating schedules (<code>StaffSchedule</code>).</p>
+  <p><strong>FR-07: Real-Time Slot Generation and Booking</strong> — The system shall compute conflict-free appointment slots from staff shifts minus overlapping bookings and prevent double-booking using overlap validation inside appointment creation.</p>
+  <p><strong>FR-08: Appointment Lifecycle and Cancellation</strong> — Customers shall view and cancel their own bookings; staff and owners shall update appointment status transitions (<code>PENDING</code> → <code>CONFIRMED</code> → <code>IN_PROGRESS</code> → <code>COMPLETED</code> / <code>CANCELLED</code> / <code>NO_SHOW</code>).</p>
+  <p><strong>FR-09: Automated Commission Engine</strong> — Upon completion of an appointment, the system shall resolve hierarchical commission rules and compute exact staff commission and salon revenue using <code>Decimal.js</code>, guaranteeing idempotency via a unique <code>appointmentId</code> constraint.</p>
+  <p><strong>FR-10: Payment Recording and Refunds</strong> — Owners shall record payments (<code>CASH</code>, <code>CARD</code>, <code>ONLINE</code>, <code>BANK_TRANSFER</code>) linked to appointments and process refunds.</p>
+  <p><strong>FR-11: Customer Reviews and Owner Replies</strong> — Customers shall submit 1–5 star ratings and comments for completed appointments; owners shall publish/unpublish reviews and post replies.</p>
+  <p><strong>FR-12: In-App Notification Management</strong> — The system shall store and display role-relevant notifications with unread counts, mark-as-read, mark-all-read, and clear-read controls.</p>
+  <p><strong>FR-13: Business Analytics and Super Admin Portal</strong> — Owners shall view KPI dashboards, revenue charts, top services, and staff performance; Super Admins shall manage global platform stats, salons, and users.</p>
+  <p><strong>FR-14: AI Beauty Concierge</strong> — Users shall interact with a backend-proxied Google Gemini assistant for service recommendations and FAQs, with graceful fallback messaging when no API key is configured.</p>
+  <div class="page-footer">4</div></div>
+<div class="page">
+  <h2 class="section-title">3.3 Non-Functional Requirements</h2>
+  <p><strong>Performance:</strong> API endpoints use response compression, indexed PostgreSQL foreign keys, and targeted Prisma selects to serve booking slots and dashboards efficiently across multiple tenants.</p>
+  <p><strong>Security:</strong> Passwords are stored as bcrypt hashes; sensitive keys reside strictly in environment variables. Express applies Helmet security headers, CORS restrictions, JSON payload limits, rate limiting (<code>/api/</code> and AI routes), Zod validation, and parameterized Prisma queries to mitigate SQL injection, XSS, and brute-force attacks.</p>
+  <p><strong>Financial Accuracy &amp; Reliability:</strong> Monetary columns use PostgreSQL <code>DECIMAL(10,2)</code> and <code>DECIMAL(5,2)</code>, and calculations use <code>Decimal.js</code> with <code>ROUND_HALF_UP</code> rounding. Idempotency constraints prevent duplicate commission and payment records.</p>
+  <p><strong>Usability &amp; Responsiveness:</strong> Built with Tailwind CSS and Radix UI primitives, the interface adapts cleanly across desktop, tablet, and mobile viewports.</p>
+  <p><strong>Maintainability:</strong> Both backend (feature modules under <code>src/modules/</code>) and frontend (pages, routes, context, services) follow strict TypeScript separation of concerns.</p>
+  <p><strong>Scalability:</strong> Shared-schema multi-tenancy indexed by <code>salonId</code> supports adding new salons, services, staff members, and customers without schema changes.</p>
+
+  <h2 class="section-title">3.4 Appointment and Commission Status Lifecycles</h2>
+  <p>SalonCraft tracks operational state through well-defined Prisma enums to maintain data consistency across booking, payment, and payroll workflows.</p>
+  <div class="table-caption">Table 3.1: Appointment and Commission Status Lifecycles</div>
+  <table class="academic">
+    <thead><tr><th style="width:24%;">Domain</th><th style="width:24%;">Status</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Appointment</td><td><code>PENDING</code></td><td>Newly submitted customer booking awaiting confirmation</td></tr>
+      <tr><td>Appointment</td><td><code>CONFIRMED</code></td><td>Accepted booking reserving the staff time slot</td></tr>
+      <tr><td>Appointment</td><td><code>IN_PROGRESS</code></td><td>Service currently being performed by assigned staff</td></tr>
+      <tr><td>Appointment</td><td><code>COMPLETED</code></td><td>Service finished; triggers commission calculation engine</td></tr>
+      <tr><td>Appointment</td><td><code>CANCELLED</code></td><td>Cancelled by customer or salon with timestamp and optional reason</td></tr>
+      <tr><td>Appointment</td><td><code>NO_SHOW</code></td><td>Customer did not attend the scheduled slot</td></tr>
+      <tr><td>Commission</td><td><code>PENDING</code></td><td>Automatically calculated after appointment completion</td></tr>
+      <tr><td>Commission</td><td><code>APPROVED</code></td><td>Reviewed and approved by salon owner for payout</td></tr>
+      <tr><td>Commission</td><td><code>PAID</code></td><td>Settled payout recorded with <code>paidAt</code> timestamp</td></tr>
+      <tr><td>Payment</td><td><code>PENDING</code></td><td>Invoice created, payment not yet collected</td></tr>
+      <tr><td>Payment</td><td><code>COMPLETED</code></td><td>Payment collected via Cash, Card, Online, or Bank Transfer</td></tr>
+      <tr><td>Payment</td><td><code>REFUNDED</code></td><td>Collected payment reversed and marked refunded</td></tr>
+    </tbody>
+  </table>
+  <div class="page-footer">5</div></div>
+<div class="page">
+  <h2 class="section-title">3.5 Main Use Cases</h2>
+  <p>Use cases capture how each actor interacts with the SalonCraft platform to perform core business and administrative tasks.</p>
+  <div class="table-caption">Table 3.2: Main Use Cases</div>
+  <table class="academic">
+    <thead><tr><th style="width:11%;">Use Case</th><th style="width:23%;">Name</th><th style="width:20%;">Actor(s)</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>UC-01</td><td>Authenticate User</td><td>All Roles</td><td>User registers or logs in; system verifies bcrypt hash and issues JWT access and refresh token pair.</td></tr>
+      <tr><td>UC-02</td><td>Discover Salons &amp; Services</td><td>Customer (Public)</td><td>User browses public salons, filters by city/category, and views prices, durations, staff, and ratings.</td></tr>
+      <tr><td>UC-03</td><td>Book Appointment</td><td>Customer</td><td>Customer selects salon, service, staff, and available slot; API validates overlap and creates booking.</td></tr>
+      <tr><td>UC-04</td><td>Cancel Appointment</td><td>Customer</td><td>Customer cancels an upcoming booking; slot is freed and cancellation metadata is saved.</td></tr>
+      <tr><td>UC-05</td><td>Manage Salon &amp; Services</td><td>Salon Owner</td><td>Owner creates or updates salon profile, service catalogue, pricing, and active status.</td></tr>
+      <tr><td>UC-06</td><td>Manage Staff &amp; Schedules</td><td>Salon Owner</td><td>Owner adds staff, sets weekly shifts, and assigns qualified services with optional commission overrides.</td></tr>
+      <tr><td>UC-07</td><td>Update Appointment Status</td><td>Staff, Owner</td><td>Authorized user advances appointment status; completion triggers commission calculation.</td></tr>
+      <tr><td>UC-08</td><td>Manage Commissions</td><td>Salon Owner, Staff</td><td>Owner configures rules, approves, and marks payouts paid; staff views personal earnings.</td></tr>
+      <tr><td>UC-09</td><td>Record Payment / Refund</td><td>Salon Owner</td><td>Owner logs POS payment method and marks paid or processes refund linked to appointment.</td></tr>
+      <tr><td>UC-10</td><td>Submit Review &amp; Reply</td><td>Customer, Owner</td><td>Customer rates completed visit (1–5 stars); owner moderates visibility and posts replies.</td></tr>
+      <tr><td>UC-11</td><td>View Analytics</td><td>Salon Owner</td><td>Owner reviews revenue chart, top services, and staff performance metrics via Recharts.</td></tr>
+      <tr><td>UC-12</td><td>Chat with AI Assistant</td><td>Customer / User</td><td>User queries Gemini assistant for grooming advice or salon guidance with fallback handling.</td></tr>
+      <tr><td>UC-13</td><td>Administer Platform</td><td>Super Admin</td><td>Admin views system-wide statistics and manages all tenant salons and user accounts.</td></tr>
+    </tbody>
+  </table>
+  <div class="page-footer">6</div></div>
+<div class="page">
+  <div class="figure-wrap">
+<svg width="620" height="390" viewBox="0 0 620 390" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <!-- System Boundary -->
+  <rect x="135" y="14" width="465" height="362" rx="6" fill="#FAFCFF" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="367" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="#1B365D">SalonCraft Booking, Scheduling &amp; Commission System</text>
+
+  <!-- Actors -->
+  <!-- Customer -->
+  <g transform="translate(55,68)">
+    <circle cx="0" cy="-12" r="9" fill="#FFFFFF" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="-3" x2="0" y2="20" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="-14" y1="6" x2="14" y2="6" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="-11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <text x="0" y="49" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">Customer</text>
+  </g>
+  <!-- Salon Owner -->
+  <g transform="translate(55,172)">
+    <circle cx="0" cy="-12" r="9" fill="#FFFFFF" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="-3" x2="0" y2="20" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="-14" y1="6" x2="14" y2="6" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="-11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <text x="0" y="49" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">Salon Owner</text>
+  </g>
+  <!-- Staff -->
+  <g transform="translate(55,264)">
+    <circle cx="0" cy="-12" r="9" fill="#FFFFFF" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="-3" x2="0" y2="20" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="-14" y1="6" x2="14" y2="6" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="-11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <text x="0" y="49" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">Staff Member</text>
+  </g>
+  <!-- Super Admin -->
+  <g transform="translate(55,336)">
+    <circle cx="0" cy="-12" r="9" fill="#FFFFFF" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="-3" x2="0" y2="20" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="-14" y1="6" x2="14" y2="6" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="-11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <line x1="0" y1="20" x2="11" y2="35" stroke="#8A3B3B" stroke-width="1.5"/>
+    <text x="0" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#222">Super Admin</text>
+  </g>
+
+  <!-- Use Cases (Ellipses) -->
+  <g fill="#FFFFFF" stroke="#2C5E8A" stroke-width="1.3">
+    <ellipse cx="290" cy="64" rx="108" ry="16"/>
+    <ellipse cx="290" cy="104" rx="108" ry="16"/>
+    <ellipse cx="485" cy="84" rx="88" ry="16"/>
+    <ellipse cx="290" cy="148" rx="108" ry="16"/>
+    <ellipse cx="485" cy="148" rx="90" ry="16"/>
+    <ellipse cx="290" cy="196" rx="112" ry="16"/>
+    <ellipse cx="485" cy="196" rx="90" ry="16"/>
+    <ellipse cx="290" cy="246" rx="110" ry="16"/>
+    <ellipse cx="485" cy="246" rx="90" ry="16"/>
+    <ellipse cx="290" cy="296" rx="110" ry="16"/>
+    <ellipse cx="360" cy="346" rx="125" ry="16"/>
+  </g>
+  <g font-size="9.5" text-anchor="middle" fill="#111">
+    <text x="290" y="67">Discover Salons &amp; Services</text>
+    <text x="290" y="107">Book / Cancel Appointment</text>
+    <text x="485" y="87">Chat with AI Assistant</text>
+    <text x="290" y="151">Submit Review &amp; Rating</text>
+    <text x="485" y="151">Authenticate (JWT)</text>
+    <text x="290" y="199">Manage Salon, Services &amp; Staff</text>
+    <text x="485" y="199">Approve / Pay Commissions</text>
+    <text x="290" y="249">Record Payments &amp; Analytics</text>
+    <text x="485" y="249">Manage Notifications</text>
+    <text x="290" y="299">View Schedule &amp; Update Status</text>
+    <text x="360" y="349">Oversee Tenants, Users &amp; Stats</text>
+  </g>
+
+  <!-- Connector Lines -->
+  <g stroke="#445566" stroke-width="1">
+    <line x1="76" y1="70" x2="182" y2="64"/>
+    <line x1="76" y1="75" x2="182" y2="104"/>
+    <line x1="76" y1="80" x2="182" y2="148"/>
+    <line x1="76" y1="68" x2="397" y2="84" stroke-dasharray="3,2"/>
+    <line x1="76" y1="84" x2="395" y2="148" stroke-dasharray="3,2"/>
+    <line x1="76" y1="176" x2="178" y2="196"/>
+    <line x1="76" y1="184" x2="180" y2="246"/>
+    <line x1="76" y1="170" x2="395" y2="148" stroke-dasharray="3,2"/>
+    <line x1="76" y1="180" x2="395" y2="196"/>
+    <line x1="76" y1="270" x2="180" y2="296"/>
+    <line x1="76" y1="262" x2="395" y2="148" stroke-dasharray="3,2"/>
+    <line x1="76" y1="268" x2="395" y2="246" stroke-dasharray="3,2"/>
+    <line x1="76" y1="340" x2="235" y2="346"/>
+    <line x1="76" y1="330" x2="395" y2="148" stroke-dasharray="3,2"/>
+  </g>
+</svg></div>
+  <div class="figure-caption">Figure 3.1: Use Case Diagram of SalonCraft</div>
+
+  <h2 class="section-title">3.6 External Interface Requirements</h2>
+  <p>The web application provides role-specific graphical interfaces accessible from modern desktop, laptop, tablet, and smartphone browsers:</p>
+  <ul>
+    <li><strong>Public &amp; Auth Pages:</strong> Landing page, login, registration, forgot password, and reset password screens.</li>
+    <li><strong>Customer Interface:</strong> Salon discovery list, salon detail page with services and reviews, step-by-step booking page, customer dashboard, and floating AI chat widget.</li>
+    <li><strong>Salon Owner Workstation:</strong> Overview dashboard, create salon wizard, services management, staff and schedule configuration, appointments list, commission rules/payouts, and analytics charts.</li>
+    <li><strong>Staff Portal:</strong> Personal schedule dashboard, assigned appointments view, status updates, and commission summary.</li>
+    <li><strong>Super Admin Portal:</strong> Platform KPIs, tenant salon management, and global user directory.</li>
+    <li><strong>Shared Components:</strong> Navigation layout, profile editor, notification bell dropdown, and toast feedback alerts.</li>
+  </ul>
+  <p>Externally, the backend exposes a versioned JSON REST API under <code>/api/v1</code> and a health probe at <code>GET /health</code>. Third-party integrations communicate over HTTPS with Google Gemini API, Cloudinary CDN, and SMTP servers via Nodemailer.</p>
+  <div class="page-footer">7</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 4: System Design</h1>
+  <h2 class="section-title">4.1 System Architecture</h2>
+  <p>SalonCraft employs a decoupled <strong>three-tier architecture</strong> separating the Presentation Layer, Application Layer, and Data Layer. This structure improves modularity, security, maintainability, and cloud deployment flexibility.</p>
+  <p>The <strong>Presentation Layer</strong> is a React 18 Single-Page Application (SPA) built with Vite, TypeScript, Tailwind CSS, Radix UI primitives, and Recharts. In production configuration, it is served through Vercel's edge CDN with security headers and API rewrites.</p>
+  <p>The <strong>Application Layer</strong> is a Node.js 20 and Express.js REST API written in TypeScript. It enforces authentication, RBAC, tenant isolation, Zod schema validation, rate limiting, and Helmet headers across twelve domain modules under <code>/api/v1</code>. Financial calculations delegate exclusively to the <code>Decimal.js</code> utility module.</p>
+  <p>The <strong>Data Layer</strong> uses PostgreSQL 16 managed via Prisma ORM with 14 normalized relational models, compound indexes, and ACID transactions. External services include Google Gemini (AI assistance), Cloudinary (media storage), and Nodemailer/SMTP (password-reset emails).</p>
+
+  <div class="figure-wrap">
+<svg width="620" height="390" viewBox="0 0 620 390" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <!-- Tier 1 -->
+  <rect x="20" y="14" width="580" height="78" rx="8" fill="#EBF4FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="310" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">Tier 1: Client / Presentation Layer (Vercel Edge CDN)</text>
+  <text x="310" y="51" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E40AF">React 18 + Vite + TypeScript + Tailwind CSS + shadcn/ui + Recharts</text>
+  <text x="310" y="67" text-anchor="middle" font-size="8.8" fill="#334155">Customer Discovery &amp; Booking • Owner Workstation • Staff Portal • Super Admin Console • AI Chat Widget</text>
+  <text x="310" y="81" text-anchor="middle" font-size="8.2" fill="#475569">Security headers (X-Frame-Options, nosniff, Referrer-Policy) • SPA rewrite to /index.html</text>
+
+  <!-- Arrow 1 -->
+  <text x="310" y="109" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">↓↑   HTTPS / REST JSON (Bearer JWT Access Token)   ↓↑</text>
+
+  <!-- Tier 2 -->
+  <rect x="20" y="118" width="580" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="310" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065F46">Tier 2: Application / API Server Layer (Render Web Service: saloncraft-api)</text>
+  <text x="310" y="155" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">Node.js 20 + Express.js + TypeScript + Zod Validation (/api/v1)</text>
+  <text x="310" y="172" text-anchor="middle" font-size="8.6" fill="#334155">Auth (JWT + bcrypt) • RBAC &amp; Tenant Guards • Helmet / CORS / Rate Limiting • Winston Logging</text>
+  <text x="310" y="187" text-anchor="middle" font-size="8.6" fill="#334155">Salons • Services • Staff &amp; Schedules • Appointments • Decimal.js Commission Engine • Payments • Reviews • Analytics • AI</text>
+  <text x="310" y="201" text-anchor="middle" font-size="8.2" fill="#475569">Health Endpoint: GET /health</text>
+
+  <!-- Arrow 2 -->
+  <text x="310" y="227" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">↓↑   Prisma ORM Connection Pool (Parameterized SQL / ACID Transactions)   ↓↑</text>
+
+  <!-- Tier 3 -->
+  <rect x="20" y="236" width="580" height="68" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="310" y="256" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#4C1D95">Tier 3: Data Layer (Render Managed PostgreSQL 16: saloncraft-db)</text>
+  <text x="310" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#5B21B6">14 Normalized Relational Models (Shared-Schema Multi-Tenancy via salonId)</text>
+  <text x="310" y="290" text-anchor="middle" font-size="8.5" fill="#334155">users • refresh_tokens • salons • salon_staff • services • staff_services • staff_schedules • appointments • commissions • payments • reviews • notifications • audit_logs</text>
+
+  <!-- External Cloud Services -->
+  <text x="30" y="325" font-size="9.5" font-weight="bold" fill="#334155">External Cloud &amp; Third-Party Services</text>
+  <rect x="20" y="333" width="180" height="46" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+  <text x="110" y="352" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">Google Gemini API</text>
+  <text x="110" y="367" text-anchor="middle" font-size="8" fill="#475569">gemini-2.5-flash (fallback mode)</text>
+
+  <rect x="220" y="333" width="180" height="46" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="310" y="352" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E40AF">Cloudinary CDN</text>
+  <text x="310" y="367" text-anchor="middle" font-size="8" fill="#475569">Media &amp; avatar asset storage</text>
+
+  <rect x="420" y="333" width="180" height="46" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="510" y="352" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991B1B">SMTP / Nodemailer</text>
+  <text x="510" y="367" text-anchor="middle" font-size="8" fill="#475569">Password-reset &amp; alert emails</text>
+</svg></div>
+  <div class="figure-caption">Figure 4.1: Three-Tier System Architecture of SalonCraft</div>
+  <div class="page-footer">8</div></div>
+<div class="page">
+  <h2 class="section-title">4.2 Data Flow Diagram (DFD)</h2>
+  <p>Data Flow Diagrams illustrate how information enters, moves through, is stored within, and exits the SalonCraft platform across user roles and external services.</p>
+
+  <h3 class="subsection-title">4.2.1 DFD Level 0 (Context Diagram)</h3>
+  <p>The Level 0 Context Diagram abstracts SalonCraft as a single central process (<code>0. SalonCraft Management Platform</code>) interacting with five external entities: Customers, Salon Owners/Managers, Staff Members, Super Administrators, and External Services (Gemini, Cloudinary, and SMTP). Customers submit bookings, reviews, and AI queries and receive available slots and confirmations. Owners configure salons, services, shifts, and commission rules and receive analytics and payout summaries. Staff submit status updates and view schedules and earnings. Super Admins oversee platform compliance and global metrics.</p>
+
+  <div class="figure-wrap">
+<svg width="620" height="250" viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <!-- Entities -->
+  <rect x="18" y="18" width="150" height="44" rx="5" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.4"/>
+  <text x="93" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B365D">Customer</text>
+
+  <rect x="18" y="102" width="150" height="44" rx="5" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.4"/>
+  <text x="93" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B365D">Salon Owner / Manager</text>
+
+  <rect x="18" y="186" width="150" height="44" rx="5" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.4"/>
+  <text x="93" y="212" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B365D">Staff Member</text>
+
+  <rect x="462" y="18" width="140" height="44" rx="5" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.4"/>
+  <text x="532" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B365D">Super Admin</text>
+
+  <rect x="462" y="186" width="140" height="44" rx="5" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <text x="532" y="206" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9A3412">External Services</text>
+  <text x="532" y="219" text-anchor="middle" font-size="7.8" fill="#475569">Gemini / Cloudinary / SMTP</text>
+
+  <!-- Central Process -->
+  <circle cx="330" cy="124" r="56" fill="#DCECF8" stroke="#1B365D" stroke-width="2"/>
+  <text x="330" y="118" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B365D">0. SalonCraft</text>
+  <text x="330" y="133" text-anchor="middle" font-size="9" fill="#2C5E8A">Management</text>
+  <text x="330" y="145" text-anchor="middle" font-size="9" fill="#2C5E8A">Platform</text>
+
+  <!-- Flows -->
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <g stroke="#334155" stroke-width="1.1" fill="none" marker-end="url(#arr)">
+    <line x1="168" y1="32" x2="294" y2="80"/>
+    <line x1="286" y1="90" x2="168" y2="50"/>
+    <line x1="168" y1="114" x2="274" y2="114"/>
+    <line x1="274" y1="134" x2="168" y2="134"/>
+    <line x1="168" y1="198" x2="288" y2="158"/>
+    <line x1="296" y1="168" x2="168" y2="216"/>
+    <line x1="462" y1="38" x2="376" y2="86"/>
+    <line x1="382" y1="96" x2="462" y2="52"/>
+    <line x1="378" y1="156" x2="462" y2="198"/>
+    <line x1="462" y1="214" x2="368" y2="168"/>
+  </g>
+  <g font-size="7.5" fill="#1E293B" text-anchor="middle">
+    <text x="234" y="47">Booking / Review / AI prompt</text>
+    <text x="224" y="79">Slots / Confirmations</text>
+    <text x="221" y="109">Salon, Service &amp; Rule setup</text>
+    <text x="221" y="147">Analytics &amp; Commissions</text>
+    <text x="226" y="176">Status updates</text>
+    <text x="236" y="206">Schedule &amp; Earnings</text>
+    <text x="424" y="54">Admin controls</text>
+    <text x="428" y="88">Platform stats</text>
+    <text x="424" y="172">Prompts / Media / Mail</text>
+    <text x="415" y="208">AI / CDN URLs</text>
+  </g>
+</svg></div>
+  <div class="figure-caption">Figure 4.2: Data Flow Diagram Level 0 (Context Diagram)</div>
+
+  <h3 class="subsection-title">4.2.2 DFD Level 1</h3>
+  <p>The Level 1 DFD decomposes the platform into six major internal processes connected to five logical data stores:</p>
+  <ul>
+    <li><strong>1.0 Auth &amp; RBAC:</strong> Validates credentials, hashes passwords, rotates JWT refresh tokens, and verifies role permissions against <code>D1: Users &amp; Tokens</code>.</li>
+    <li><strong>2.0 Salon &amp; Service Management:</strong> Manages tenant profiles, service catalogues, staff assignments, and weekly schedules stored in <code>D2: Salons &amp; Services</code>.</li>
+    <li><strong>3.0 Booking &amp; Slot Engine:</strong> Computes conflict-free time windows, prevents overlapping reservations, and updates statuses in <code>D3: Appointments</code>.</li>
+    <li><strong>4.0 Commission &amp; Payments:</strong> Triggered when an appointment reaches <code>COMPLETED</code>; resolves hierarchical rules, computes exact splits using <code>Decimal.js</code>, and persists records in <code>D4: Commissions</code>.</li>
+    <li><strong>5.0 Analytics &amp; Admin:</strong> Aggregates KPIs, revenue trends, tenant health, and audit trails from operational tables and <code>D5: Logs &amp; Alerts</code>.</li>
+    <li><strong>6.0 AI Chat &amp; Notifications:</strong> Dispatches contextual prompts to Gemini and records in-app notifications in <code>D5: Logs &amp; Alerts</code>.</li>
+  </ul>
+  <div class="page-footer">9</div></div>
+<div class="page">
+  <div class="figure-wrap">
+<svg width="620" height="360" viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <!-- External Actors Top -->
+  <rect x="20" y="14" width="110" height="32" rx="4" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.3"/>
+  <text x="75" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B365D">Customer</text>
+
+  <rect x="175" y="14" width="120" height="32" rx="4" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.3"/>
+  <text x="235" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B365D">Salon Owner</text>
+
+  <rect x="340" y="14" width="110" height="32" rx="4" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.3"/>
+  <text x="395" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B365D">Staff Member</text>
+
+  <rect x="490" y="14" width="110" height="32" rx="4" fill="#E6F2FA" stroke="#2C5E8A" stroke-width="1.3"/>
+  <text x="545" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B365D">Super Admin</text>
+
+  <!-- Processes -->
+  <g fill="#DCECF8" stroke="#1B365D" stroke-width="1.4">
+    <circle cx="80" cy="116" r="34"/>
+    <circle cx="205" cy="116" r="36"/>
+    <circle cx="335" cy="116" r="36"/>
+    <circle cx="465" cy="116" r="36"/>
+    <circle cx="555" cy="186" r="34"/>
+  </g>
+  <g font-size="7.8" font-weight="bold" text-anchor="middle" fill="#1B365D">
+    <text x="80" y="112">1.0 Auth &amp;</text><text x="80" y="123">RBAC</text>
+    <text x="205" y="110">2.0 Salon &amp;</text><text x="205" y="121">Service Mgmt</text>
+    <text x="335" y="110">3.0 Booking &amp;</text><text x="335" y="121">Slot Engine</text>
+    <text x="465" y="110">4.0 Commission</text><text x="465" y="121">&amp; Payments</text>
+    <text x="555" y="180">5.0 Analytics</text><text x="555" y="191">&amp; Admin</text>
+  </g>
+
+  <!-- Secondary Process -->
+  <circle cx="145" cy="212" r="34" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.3"/>
+  <text x="145" y="207" text-anchor="middle" font-size="7.8" font-weight="bold" fill="#312E81">6.0 AI Chat &amp;</text>
+  <text x="145" y="218" text-anchor="middle" font-size="7.8" font-weight="bold" fill="#312E81">Notifications</text>
+
+  <!-- Data Stores -->
+  <g fill="#F8FAFC" stroke="#2C5E8A" stroke-width="1.2">
+    <rect x="20" y="294" width="108" height="34" rx="2"/>
+    <rect x="142" y="294" width="108" height="34" rx="2"/>
+    <rect x="264" y="294" width="118" height="34" rx="2"/>
+    <rect x="396" y="294" width="108" height="34" rx="2"/>
+    <rect x="516" y="294" width="88" height="34" rx="2"/>
+  </g>
+  <g font-size="7.6" font-weight="bold" text-anchor="middle" fill="#1E293B">
+    <text x="74" y="314">D1: Users &amp; Tokens</text>
+    <text x="196" y="314">D2: Salons &amp; Services</text>
+    <text x="323" y="314">D3: Appointments</text>
+    <text x="450" y="314">D4: Commissions</text>
+    <text x="560" y="314">D5: Logs/Alerts</text>
+  </g>
+
+  <!-- Connections -->
+  <g stroke="#475569" stroke-width="1" fill="none" marker-end="url(#arr2)">
+    <line x1="75" y1="46" x2="78" y2="82"/>
+    <line x1="112" y1="46" x2="310" y2="86"/>
+    <line x1="235" y1="46" x2="212" y2="80"/>
+    <line x1="265" y1="46" x2="444" y2="86"/>
+    <line x1="382" y1="46" x2="352" y2="82"/>
+    <line x1="420" y1="46" x2="452" y2="82"/>
+    <line x1="548" y1="46" x2="554" y2="152"/>
+    <line x1="371" y1="116" x2="429" y2="116"/>
+    <line x1="80" y1="150" x2="75" y2="294"/>
+    <line x1="205" y1="152" x2="198" y2="294"/>
+    <line x1="335" y1="152" x2="325" y2="294"/>
+    <line x1="465" y1="152" x2="452" y2="294"/>
+    <line x1="555" y1="220" x2="558" y2="294"/>
+    <line x1="305" y1="142" x2="175" y2="196"/>
+    <line x1="145" y1="246" x2="516" y2="305" stroke-dasharray="3,2"/>
+  </g>
+  <text x="400" y="109" text-anchor="middle" font-size="6.8" fill="#334155">COMPLETED</text>
+  <text x="234" y="176" text-anchor="middle" font-size="6.8" fill="#334155">Booking events</text>
+</svg></div>
+  <div class="figure-caption">Figure 4.3: Data Flow Diagram Level 1</div>
+
+  <h2 class="section-title">4.3 System Boundaries</h2>
+  <p>Inside the SalonCraft boundary lie authentication and RBAC, multi-tenant salon/service administration, staff scheduling, appointment booking, financial commission calculation, payment logging, review moderation, analytics aggregation, in-app notifications, and PostgreSQL persistence. Outside the boundary lie end-user web browsers, third-party AI inference (Google Gemini API), media CDN delivery (Cloudinary), SMTP email relay, and cloud hosting control planes (Vercel and Render).</p>
+
+  <h2 class="section-title">4.4 Database Design</h2>
+  <p>The Prisma schema (<code>backend/prisma/schema.prisma</code>) defines <strong>14 normalized relational models</strong> following 3NF/BCNF design principles to prevent redundancy, preserve historical snapshots (e.g., <code>AppointmentService</code> and <code>CommissionRecord</code>), and isolate multi-tenant records by <code>salonId</code>.</p>
+
+  <div class="figure-wrap">
+<svg width="620" height="360" viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <!-- Helper boxes representing the 14 Prisma models -->
+  <g stroke="#1B365D" stroke-width="1.2" fill="#FFFFFF">
+    <!-- Row 1 -->
+    <rect x="16" y="14" width="114" height="60" rx="3"/>
+    <rect x="150" y="14" width="114" height="48" rx="3"/>
+    <rect x="284" y="14" width="114" height="60" rx="3"/>
+    <rect x="418" y="14" width="90" height="48" rx="3"/>
+    <rect x="522" y="14" width="84" height="48" rx="3"/>
+    <!-- Row 2 -->
+    <rect x="16" y="120" width="114" height="58" rx="3"/>
+    <rect x="150" y="120" width="114" height="58" rx="3"/>
+    <rect x="284" y="120" width="114" height="66" rx="3"/>
+    <rect x="418" y="120" width="108" height="58" rx="3"/>
+    <rect x="540" y="120" width="68" height="52" rx="3"/>
+    <!-- Row 3 -->
+    <rect x="16" y="236" width="118" height="58" rx="3"/>
+    <rect x="154" y="236" width="118" height="62" rx="3"/>
+    <rect x="292" y="236" width="112" height="58" rx="3"/>
+    <rect x="424" y="236" width="102" height="58" rx="3"/>
+    <rect x="538" y="236" width="68" height="50" rx="3"/>
+  </g>
+  <!-- Headers -->
+  <g fill="#DCE6F1">
+    <rect x="16.6" y="14.6" width="112.8" height="16" rx="2"/>
+    <rect x="150.6" y="14.6" width="112.8" height="16" rx="2"/>
+    <rect x="284.6" y="14.6" width="112.8" height="16" rx="2"/>
+    <rect x="418.6" y="14.6" width="88.8" height="16" rx="2"/>
+    <rect x="522.6" y="14.6" width="82.8" height="16" rx="2"/>
+    <rect x="16.6" y="120.6" width="112.8" height="16" rx="2"/>
+    <rect x="150.6" y="120.6" width="112.8" height="16" rx="2"/>
+    <rect x="284.6" y="120.6" width="112.8" height="16" rx="2"/>
+    <rect x="418.6" y="120.6" width="106.8" height="16" rx="2"/>
+    <rect x="540.6" y="120.6" width="66.8" height="16" rx="2"/>
+    <rect x="16.6" y="236.6" width="116.8" height="16" rx="2"/>
+    <rect x="154.6" y="236.6" width="116.8" height="16" rx="2"/>
+    <rect x="292.6" y="236.6" width="110.8" height="16" rx="2"/>
+    <rect x="424.6" y="236.6" width="100.8" height="16" rx="2"/>
+    <rect x="538.6" y="236.6" width="66.8" height="16" rx="2"/>
+  </g>
+  <g font-size="7.6" font-weight="bold" text-anchor="middle" fill="#1B365D">
+    <text x="73" y="26">USER</text>
+    <text x="207" y="26">REFRESH_TOKEN</text>
+    <text x="341" y="26">SALON</text>
+    <text x="463" y="26">NOTIFICATION</text>
+    <text x="564" y="26">AUDIT_LOG</text>
+    <text x="73" y="132">SALON_STAFF</text>
+    <text x="207" y="132">SERVICE</text>
+    <text x="341" y="132">APPOINTMENT</text>
+    <text x="472" y="132">STAFF_SCHEDULE</text>
+    <text x="574" y="132">REVIEW</text>
+    <text x="75" y="248">STAFF_SERVICE</text>
+    <text x="213" y="248">COMMISSION_RULE</text>
+    <text x="348" y="248">COMMISSION_REC</text>
+    <text x="475" y="248">PAYMENT</text>
+    <text x="572" y="248">APPT_SVC</text>
+  </g>
+  <g font-size="6.4" fill="#334155">
+    <text x="21" y="40">PK id (uuid)</text><text x="21" y="50">email (unique), role</text><text x="21" y="60">passwordHash, phone</text>
+    <text x="155" y="40">PK id, FK userId</text><text x="155" y="50">token (unique), expiresAt</text>
+    <text x="289" y="40">PK id, FK ownerId</text><text x="289" y="50">name, slug, city, country</text><text x="289" y="60">averageRating, isVerified</text>
+    <text x="423" y="40">PK id, FK userId</text><text x="423" y="50">title, type, isRead</text>
+    <text x="527" y="40">PK id, FK userId</text><text x="527" y="50">action, entity, ip</text>
+
+    <text x="21" y="146">PK id, FK salonId</text><text x="21" y="156">FK userId, staffRole</text><text x="21" y="166">commissionRate (5,2)</text>
+    <text x="155" y="146">PK id, FK salonId</text><text x="155" y="156">name, price (10,2)</text><text x="155" y="166">durationMinutes, category</text>
+    <text x="289" y="146">PK id, FK salonId</text><text x="289" y="156">FK customerId, staffId</text><text x="289" y="166">startTime, endTime, status</text><text x="289" y="176">totalAmount, paymentStatus</text>
+    <text x="423" y="146">PK id, FK staffId</text><text x="423" y="156">dayOfWeek, isAvailable</text><text x="423" y="166">startTime, endTime</text>
+    <text x="545" y="146">PK id</text><text x="545" y="156">FK apptId</text><text x="545" y="166">rating (1-5)</text>
+
+    <text x="21" y="262">PK id, FK staffId</text><text x="21" y="272">FK serviceId</text><text x="21" y="282">commissionOverride</text>
+    <text x="159" y="262">PK id, FK salonId</text><text x="159" y="272">FK staffId?, serviceId?</text><text x="159" y="282">type, value (10,2)</text>
+    <text x="297" y="262">PK id, UQ appointmentId</text><text x="297" y="272">serviceAmt, commAmt</text><text x="297" y="282">salonRevenue, status</text>
+    <text x="429" y="262">PK id, UQ appointmentId</text><text x="429" y="272">amount, method</text><text x="429" y="282">status, paidAt</text>
+    <text x="543" y="262">PK id</text><text x="543" y="272">FK apptId</text><text x="543" y="282">FK serviceId</text>
+  </g>
+  <!-- Relationship lines -->
+  <g stroke="#475569" stroke-width="1" fill="none">
+    <line x1="130" y1="36" x2="150" y2="36"/>
+    <line x1="130" y1="48" x2="284" y2="48" stroke-dasharray="2,2"/>
+    <line x1="73" y1="74" x2="73" y2="120"/>
+    <line x1="341" y1="74" x2="341" y2="120"/>
+    <line x1="312" y1="74" x2="207" y2="120"/>
+    <line x1="365" y1="74" x2="465" y2="120"/>
+    <line x1="398" y1="40" x2="418" y2="40"/>
+    <line x1="73" y1="178" x2="73" y2="236"/>
+    <line x1="207" y1="178" x2="207" y2="236"/>
+    <line x1="168" y1="178" x2="108" y2="236"/>
+    <line x1="264" y1="148" x2="284" y2="148"/>
+    <line x1="130" y1="158" x2="284" y2="158" stroke-dasharray="2,2"/>
+    <line x1="341" y1="186" x2="341" y2="236"/>
+    <line x1="378" y1="186" x2="460" y2="236"/>
+    <line x1="398" y1="160" x2="540" y2="150" stroke-dasharray="2,2"/>
+    <line x1="398" y1="172" x2="556" y2="236" stroke-dasharray="2,2"/>
+  </g>
+  <!-- Legend -->
+  <rect x="16" y="314" width="590" height="32" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="28" y="334" font-size="8" fill="#334155"><tspan font-weight="bold">Legend:</tspan> PK = Primary Key (UUID)   •   FK = Foreign Key   •   UQ = Unique (1:1 constraint)   •   Solid = direct parent-child   •   Dashed = cross-layer relation</text>
+</svg></div>
+  <div class="figure-caption">Figure 4.4: Entity Relationship Diagram of SalonCraft</div>
+  <div class="page-footer">10</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 5: System Implementation</h1>
+  <h2 class="section-title">5.1 Technology Stack</h2>
+  <p>SalonCraft is implemented as a full-stack TypeScript monorepo. The frontend uses React 18, Vite, Tailwind CSS, Radix UI/shadcn components, Axios, React Hook Form, Zod, and Recharts. The backend uses Node.js 20, Express.js, Prisma ORM, PostgreSQL 16, bcryptjs, jsonwebtoken, Decimal.js, Zod, Helmet, Winston, Nodemailer, Cloudinary SDK, and the Google Generative AI SDK.</p>
+
+  <h2 class="section-title">5.2 Development Environment</h2>
+  <ul>
+    <li><strong>Runtime &amp; Language:</strong> Node.js 20+ and TypeScript 5.x</li>
+    <li><strong>Database &amp; ORM:</strong> PostgreSQL 15/16 with Prisma ORM migrations and seed script</li>
+    <li><strong>Code Quality &amp; Testing:</strong> ESLint, TypeScript compiler (<code>tsc --noEmit</code>), Jest, and ts-jest</li>
+    <li><strong>Version Control &amp; CI:</strong> Git, GitHub, and GitHub Actions workflows</li>
+    <li><strong>Deployment Blueprints:</strong> Vercel (frontend), Render (API server + managed PostgreSQL 16)</li>
+  </ul>
+
+  <h3 class="subsection-title">5.2.1 Repository Structure</h3>
+  <pre class="tree">SalonCraft/
+├── .github/workflows/
+│   ├── backend-ci.yml            # Node 20, npm ci, typecheck, Jest coverage, build
+│   └── frontend-ci.yml           # Node 20, npm ci, typecheck, ESLint, Vite build
+├── backend/
+│   ├── prisma/
+│   │   ├── schema.prisma         # 14 PostgreSQL models + enums + indexes
+│   │   └── seed.ts               # Database seed script
+│   ├── tests/unit/
+│   │   └── commission.test.ts    # 18 Jest unit tests for Decimal.js engine
+│   ├── src/
+│   │   ├── app.ts                # Express bootstrap, middleware & /api/v1 routes
+│   │   ├── config/               # env.ts, database.ts (Prisma client)
+│   │   ├── middleware/           # auth.middleware.ts, validate.middleware.ts, errorHandler.ts
+│   │   ├── types/index.ts        # Shared TypeScript interfaces
+│   │   └── utils/                # bcrypt.ts, decimal.ts, jwt.ts, logger.ts
+│   ├── Dockerfile                # Container build configuration
+│   ├── jest.config.ts            # Jest + ts-jest test configuration
+│   ├── package.json              # Backend dependencies & scripts
+│   └── tsconfig.json             # TypeScript compiler config
+├── docs/                         # Weekly deliverables (Week 1–11) & API docs
+├── render.yaml                   # Render blueprint (saloncraft-api + saloncraft-db)
+├── start.ps1 / start.bat         # Local developer startup scripts
+├── INSTALL.md / README.md        # Setup & project documentation
+└── .gitignore</pre>
+  <div class="figure-caption">Figure 5.1: Repository Structure of SalonCraft (Part 1 of 2)</div>
+  <div class="page-footer">11</div></div>
+<div class="page">
+  <pre class="tree">backend/src/modules/
+├── admin/                        # Platform stats, tenant & user CRUD (SUPER_ADMIN)
+│   └── admin.routes.ts
+├── ai/                           # Google Gemini 2.5 Flash chat & recommendations
+│   └── ai.{controller,routes,schema,service}.ts
+├── analytics/                    # Revenue chart, top services, staff performance
+│   └── analytics.{controller,routes,service}.ts
+├── appointments/                 # Slot generation, booking, cancellation, lifecycle
+│   └── appointments.{controller,routes,schema,service}.ts
+├── auth/                         # Register, login, refresh rotation, reset password
+│   └── auth.{controller,routes,schema,service}.ts
+├── commissions/                  # Hierarchical rules, Decimal.js engine, payout flow
+│   └── commissions.{controller,routes,schema,service}.ts
+├── notifications/                # In-app notifications, unread count, mark read
+│   └── notifications.{controller,routes,service}.ts
+├── payments/                     # POS payment recording & refund handling
+│   └── payments.{controller,routes,schema,service}.ts
+├── reviews/                      # Customer ratings, owner replies, moderation
+│   └── reviews.{controller,routes,service}.ts
+├── salons/                       # Multi-tenant salon creation, public discovery
+│   └── salons.{controller,routes,schema,service}.ts
+├── services/                     # Service catalogue CRUD & category grouping
+│   └── services.{controller,routes,schema,service}.ts
+└── staff/                        # Staff onboarding, schedules & service assignment
+    └── staff.{controller,routes,schema,service}.ts</pre>
+  <pre class="tree">frontend/
+├── index.html                    # SPA entry HTML
+├── vercel.json                   # Vercel SPA rewrites, /api proxy & security headers
+├── vite.config.ts                # Vite build configuration
+├── tailwind.config.ts            # Tailwind CSS theme configuration
+├── package.json                  # React 18, Radix UI, Recharts, Axios, Zod
+└── src/
+    ├── App.tsx / main.tsx        # Application root & router mount
+    ├── context/                  # AuthContext.tsx, ToastContext.tsx
+    ├── routes/                   # AppRoutes.tsx, ProtectedRoute.tsx
+    ├── services/                 # api.client.ts, api.service.ts, auth.service.ts
+    ├── components/
+    │   ├── ai/AiChatWidget.tsx
+    │   ├── common/LoadingScreen.tsx
+    │   ├── layout/AppLayout.tsx
+    │   └── notifications/NotificationBell.tsx
+    └── pages/
+        ├── landing/LandingPage.tsx
+        ├── auth/                 # Login, Register, ForgotPassword, ResetPassword
+        ├── customer/             # SalonDiscovery, SalonDetail, Booking, CustomerDashboard
+        ├── owner/                # OwnerDashboard, CreateSalon, Services, Staff,
+        │                         # Appointments, Commissions, Analytics
+        ├── staff/StaffDashboard.tsx
+        ├── admin/AdminPortal.tsx
+        └── ProfilePage.tsx</pre>
+  <div class="figure-caption">Figure 5.2: Repository Structure of SalonCraft (Part 2 of 2)</div>
+  <div class="page-footer">12</div></div>
+<div class="page">
+  <h2 class="section-title">5.3 Authentication and Authorization</h2>
+  <p>The <code>auth</code> module handles registration, login, token refresh, logout, profile updates, password changes, and password reset requests. Passwords are hashed using <code>bcryptjs</code> rather than stored in plain text. Upon authentication, the API issues a short-lived JWT access token (default 15 minutes) and a rotating refresh token (default 7 days) persisted in PostgreSQL's <code>refresh_tokens</code> table.</p>
+  <p>Protected routes apply the <code>authenticate</code> middleware to verify the Bearer JWT and <code>authorize(...)</code> / <code>requireRole(...)</code> middleware to restrict access to <code>SUPER_ADMIN</code>, <code>SALON_OWNER</code>, <code>STAFF</code>, or <code>CUSTOMER</code>. On the frontend, <code>AuthContext.tsx</code> and <code>ProtectedRoute.tsx</code> enforce role-appropriate navigation and redirect unauthenticated users to login.</p>
+
+  <h2 class="section-title">5.4 Salon and Service Management Module</h2>
+  <p>The <code>salons</code> module enables salon owners to create multi-tenant salons with unique URL slugs, descriptions, business hours, and locations. Public endpoints support browsing verified/active salons and loading details by slug. The <code>services</code> module provides CRUD operations scoped to <code>:salonId</code>, supporting category grouping and soft deletion so historic appointments retain accurate references.</p>
+
+  <h2 class="section-title">5.5 Staff Scheduling and Appointment Booking Module</h2>
+  <p>Owners onboard employees through the <code>staff</code> module, define weekly operating shifts in <code>StaffSchedule</code>, and assign qualified services in <code>StaffService</code> with optional commission overrides.</p>
+  <p>When a customer requests available slots via <code>GET /api/v1/appointments/slots</code>, the backend evaluates the staff member's schedule, service duration, and existing active bookings to return conflict-free windows. Booking creation checks for temporal overlaps before persisting an appointment record. Customers can cancel their own appointments, while staff and owners update status transitions through the appointment lifecycle.</p>
+
+  <h2 class="section-title">5.6 Commission Calculation Engine</h2>
+  <p>To prevent IEEE 754 floating-point errors (such as <code>0.1 + 0.2 = 0.30000000000000004</code>), all monetary math executes through <code>backend/src/utils/decimal.ts</code> using <code>Decimal.js</code> with 20-digit precision and <code>ROUND_HALF_UP</code> rounding.</p>
+  <p>When an appointment transitions to <code>COMPLETED</code>, the <code>commissions</code> module resolves the active rate using a five-level priority hierarchy:</p>
+  <ol>
+    <li>Staff-specific + Service-specific rule (<code>CommissionRule</code>)</li>
+    <li>Staff-specific default rule (<code>serviceId = null</code>)</li>
+    <li>Staff-service override (<code>StaffService.commissionOverride</code>)</li>
+    <li>Salon default rule (<code>staffId = null, serviceId = null</code>)</li>
+    <li>Staff profile fallback rate (<code>SalonStaff.commissionRate</code>)</li>
+  </ol>
+  <p>A unique database constraint on <code>appointmentId</code> guarantees idempotency so duplicate commission records cannot be generated for the same booking. Records progress through <code>PENDING</code> → <code>APPROVED</code> → <code>PAID</code>.</p>
+  <div class="page-footer">13</div></div>
+<div class="page">
+  <h2 class="section-title">5.7 Input Validation</h2>
+  <p>Backend request validation is enforced using <strong>Zod</strong> schemas inside <code>validate.middleware.ts</code>. Validation rules cover email format, password strength, UUID identifiers, non-negative PKR prices, positive service durations, valid schedule times, appointment status enums, commission bounds (0–100%), and AI chat prompts. The frontend pairs <code>react-hook-form</code> with Zod resolvers for immediate user feedback.</p>
+
+  <h2 class="section-title">5.8 Media Storage (Cloudinary) &amp; External Integrations</h2>
+  <p>Cloudinary SDK credentials are configured via environment variables (<code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code>, <code>CLOUDINARY_API_SECRET</code>), and Helmet's Content Security Policy explicitly permits image delivery from <code>https://res.cloudinary.com</code>. Core booking and management data remains safely stored in PostgreSQL regardless of external media availability.</p>
+
+  <h2 class="section-title">5.9 Email and In-App Notifications</h2>
+  <p>Nodemailer supports SMTP-based transactional emails such as password-reset links. Alongside email, SalonCraft implements a persistent, database-backed <code>notifications</code> module with REST endpoints to list alerts, fetch unread counts, mark individual or all alerts as read, and clear read items. The frontend displays these in real time through <code>NotificationBell.tsx</code>.</p>
+
+  <h2 class="section-title">5.10 Google Gemini AI Assistant Module</h2>
+  <p>The <code>ai</code> module uses Google's <code>@google/generative-ai</code> SDK configured for the <code>gemini-2.5-flash</code> model. Critically, the <code>GEMINI_API_KEY</code> resides strictly on the backend and is never exposed to the browser. Dedicated rate limiting protects <code>POST /api/v1/ai/chat</code>, and if no API key is configured, the service returns a safe fallback message instead of crashing. The AI acts strictly in an advisory role and cannot mutate bookings, payments, or commissions.</p>
+
+  <h2 class="section-title">5.11 Dashboard, Payments, and Analytics Reporting</h2>
+  <p>The <code>payments</code> module tracks POS collections across Cash, Card, Online, and Bank Transfer methods and supports refunds. The <code>analytics</code> module powers four owner endpoints—dashboard KPIs, revenue chart series, top services, and staff performance—rendered interactively using <strong>Recharts</strong> on <code>AnalyticsPage.tsx</code>. Platform administrators access global tenant and user CRUD endpoints through <code>AdminPortal.tsx</code>.</p>
+
+  <h2 class="section-title">5.12 User Interface and UX Polish</h2>
+  <p>The frontend provides responsive mobile-first layouts built with Tailwind CSS, accessible Radix UI dialogs/menus/tabs, Lucide icons, toast notifications (<code>ToastContext.tsx</code>), loading states (<code>LoadingScreen.tsx</code>), and distinct navigation tailored for Customers, Staff, Salon Owners, and Super Admins.</p>
+  <div class="page-footer">14</div></div>
+<div class="page">
+  <h2 class="section-title">5.13 Deployment Configuration</h2>
+  <p>The repository contains checked-in deployment blueprints for hosting SalonCraft's frontend on Vercel and its backend API plus PostgreSQL 16 database on Render.</p>
+  <div class="table-caption">Table 5.1: Deployment Configuration</div>
+  <table class="academic">
+    <thead><tr><th style="width:24%;">Component</th><th style="width:28%;">Configured Service</th><th>Configuration Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend Hosting</td><td>Vercel (Vite SPA)</td><td><code>frontend/vercel.json</code> configures clean URLs, <code>/api/*</code> proxy rewrite, SPA fallback, and security headers.</td></tr>
+      <tr><td>Backend Hosting</td><td>Render Web Service (<code>saloncraft-api</code>)</td><td><code>render.yaml</code> sets Node runtime, <code>rootDir: backend</code>, build/start commands, and <code>/health</code> probe.</td></tr>
+      <tr><td>Database Hosting</td><td>Render Managed PostgreSQL 16</td><td><code>render.yaml</code> provisions <code>saloncraft-db</code> and injects <code>DATABASE_URL</code>.</td></tr>
+      <tr><td>Media Storage</td><td>Cloudinary CDN</td><td>Configured via <code>CLOUDINARY_*</code> environment variables; CSP allows <code>res.cloudinary.com</code>.</td></tr>
+      <tr><td>AI Inference</td><td>Google Gemini API</td><td>Backend-only <code>GEMINI_API_KEY</code> (<code>sync: false</code> in blueprint).</td></tr>
+      <tr><td>Frontend URL Ref.</td><td><code>https://saloncraft.vercel.app</code></td><td>Configured as CORS <code>FRONTEND_URL</code> in <code>render.yaml</code>.</td></tr>
+      <tr><td>Backend URL Ref.</td><td><code>https://saloncraft-api.onrender.com/api/v1</code></td><td>Configured as <code>VITE_API_URL</code> in <code>frontend-ci.yml</code> and rewrite target in <code>vercel.json</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="note-box"><strong>Verification Note:</strong> The checked-in configuration files demonstrate deployment architecture and intent. Live public availability, SSL certificates, and active production environment secrets must be verified against the deployed cloud dashboards during final defense.</div>
+
+  <h2 class="section-title">5.14 CI/CD Pipeline</h2>
+  <p>Two GitHub Actions workflows automate quality checks on pushes and pull requests targeting <code>main</code> and <code>develop</code>:</p>
+  <ul>
+    <li><strong>Backend CI (<code>.github/workflows/backend-ci.yml</code>):</strong> Checks out code, sets up Node.js 20, installs dependencies (<code>npm ci</code>), runs TypeScript type checking (<code>npm run typecheck</code>), executes Jest tests with coverage (<code>npm run test:coverage</code>), uploads coverage artifacts, and runs the production build (<code>npm run build</code>).</li>
+    <li><strong>Frontend CI (<code>.github/workflows/frontend-ci.yml</code>):</strong> Checks out code, sets up Node.js 20, installs dependencies, runs TypeScript type checking, runs ESLint (<code>--max-warnings 0</code>), and builds the Vite production bundle with <code>VITE_API_URL</code>.</li>
+  </ul>
+
+  <h2 class="section-title">5.15 Health Monitoring</h2>
+  <p>The Express server exposes an unauthenticated liveness endpoint at <code>GET /health</code> returning HTTP 200 with JSON status, API version, environment name, and ISO timestamp. <code>render.yaml</code> registers this endpoint as <code>healthCheckPath: /health</code> so Render can monitor service readiness during deploys.</p>
+  <div class="page-footer">15</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 6: Testing and Security</h1>
+  <h2 class="section-title">6.1 Testing Introduction</h2>
+  <p>Software testing ensures that business-critical workflows—particularly appointment slot generation, role-based access enforcement, and financial commission arithmetic—behave reliably and accurately under both normal and edge-case inputs.</p>
+
+  <h2 class="section-title">6.2 Testing Strategy</h2>
+  <p>SalonCraft adopts a layered testing strategy combining <strong>automated unit tests</strong> (Jest + ts-jest), <strong>TypeScript static type checking</strong> and ESLint in CI, <strong>API integration testing plans</strong> (Supertest), and <strong>manual end-to-end smoke testing</strong> across user journeys.</p>
+
+  <h2 class="section-title">6.3 Unit Testing</h2>
+  <p>The repository includes <code>backend/tests/unit/commission.test.ts</code> containing <strong>18 Jest unit test cases</strong> verifying the <code>Decimal.js</code> commission engine: percentage calculations (40%, 35%, 0%, 100%), decimal prices (PKR 1,500.50), floating-point precision immunity (<code>0.3</code> at 50%), negative/out-of-range error throwing, <code>calculateSalonRevenue()</code> invariants, <code>roundMoney()</code> rounding rules, bridal makeup scenarios (PKR 15,000), multi-service totals, and fixed commission deductions.</p>
+
+  <h2 class="section-title">6.4 Integration Testing</h2>
+  <p><code>supertest</code> is installed in backend dev dependencies to support HTTP integration testing across registration/login, protected RBAC routes, salon/service CRUD, conflict-free appointment creation, and payment recording. Dedicated integration test files for auth, bookings, and RBAC remain recommended next steps.</p>
+
+  <h2 class="section-title">6.5 Manual Testing</h2>
+  <p>The Week 7 smoke-test workflow covers the full vertical slice: (1) register/login as a Salon Owner and create a salon/service/staff schedule; (2) login as a Customer, discover the salon, and book an available slot; (3) verify the slot is blocked from double-booking; (4) login as Staff or Owner and advance the appointment to <code>COMPLETED</code>; (5) verify the generated commission record and analytics update; (6) verify notification bell alerts and AI chat fallback.</p>
+
+  <h2 class="section-title">6.6 Test Coverage &amp; Verification Status</h2>
+  <p>The backend configures <code>npm run test:coverage</code> via Jest inside <code>backend-ci.yml</code>. In line with academic integrity standards, no fabricated coverage percentage or test execution log is claimed in this report; fresh Jest execution outputs and coverage reports should be captured and demonstrated during the final project defense.</p>
+
+  <h2 class="section-title">6.7 Security Implementation</h2>
+  <ul>
+    <li><strong>Password Hashing:</strong> Passwords hashed with <code>bcryptjs</code>; plain-text passwords are never persisted.</li>
+    <li><strong>Dual JWT Lifecycle:</strong> 15-minute access tokens paired with 7-day rotating refresh tokens stored in PostgreSQL.</li>
+    <li><strong>RBAC &amp; Tenant Isolation:</strong> Middleware enforces role permissions and checks <code>salonId</code> ownership on tenant operations.</li>
+    <li><strong>HTTP &amp; Network Hardening:</strong> Helmet CSP headers, explicit CORS origin restriction, 10 MB body limit, and Express rate limiting on <code>/api/</code> and AI routes.</li>
+    <li><strong>Injection &amp; Validation Safety:</strong> Parameterized Prisma ORM queries mitigate SQL injection; Zod schemas sanitize and validate incoming payloads.</li>
+    <li><strong>Secret Hygiene:</strong> API keys (<code>GEMINI_API_KEY</code>, Cloudinary, JWT secrets, <code>DATABASE_URL</code>) are externalized in environment variables and excluded from source control.</li>
+  </ul>
+
+  <h2 class="section-title">6.8 Security Review &amp; Static Checks</h2>
+  <p>Static safeguards include strict TypeScript compilation (<code>tsc --noEmit</code>), ESLint checks in Frontend CI (<code>--max-warnings 0</code>), and keeping the Gemini API key server-side only. Running <code>npm audit</code> and automated dependency scanning prior to production deployment is recommended.</p>
+
+  <h2 class="section-title">6.9 Testing Limitations</h2>
+  <ul>
+    <li>Automated unit tests currently focus on the commission engine (18 cases); dedicated automated suites for auth, appointments, payments, and reviews are not yet committed.</li>
+    <li>No formal load-testing benchmarks, penetration-testing reports, or live coverage logs were generated inside this dossier preparation cycle.</li>
+  </ul>
+  <div class="page-footer">16</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 7: Results and Discussion</h1>
+  <h2 class="section-title">7.1 Project Results</h2>
+  <p>SalonCraft delivers a complete full-stack web application codebase covering requirements analysis, architecture, normalized database design, multi-tenant backend APIs, responsive React portals, financial automation, AI integration, testing foundations, CI pipelines, and cloud deployment blueprints. Twelve Express backend modules and more than twenty frontend pages work together to support Customer, Staff, Salon Owner, and Super Admin workflows.</p>
+
+  <h2 class="section-title">7.2 Achievement of Project Objectives</h2>
+  <div class="table-caption">Table 7.1: Achievement of Project Objectives</div>
+  <table class="academic">
+    <thead><tr><th style="width:34%;">Project Objective</th><th style="width:44%;">Implemented Component / Evidence</th><th style="width:22%;">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Online booking &amp; slot availability</td><td><code>appointments</code> module + <code>BookingPage.tsx</code></td><td>Implemented in source</td></tr>
+      <tr><td>Multi-tenant centralized records</td><td>14 Prisma models scoped by <code>salonId</code></td><td>Implemented in source</td></tr>
+      <tr><td>Role-based access control</td><td><code>auth.middleware.ts</code> + <code>ProtectedRoute.tsx</code></td><td>Implemented in source</td></tr>
+      <tr><td>Staff scheduling &amp; services</td><td><code>staff</code> &amp; <code>services</code> modules + Owner pages</td><td>Implemented in source</td></tr>
+      <tr><td>Precision commission engine</td><td><code>decimal.ts</code>, <code>commissions</code> module, 18 Jest tests</td><td>Implemented in source</td></tr>
+      <tr><td>POS payments &amp; refunds</td><td><code>payments</code> module (Cash/Card/Online/Bank)</td><td>Implemented in source</td></tr>
+      <tr><td>In-app notifications &amp; reviews</td><td><code>notifications</code> &amp; <code>reviews</code> modules</td><td>Implemented in source</td></tr>
+      <tr><td>Business analytics &amp; Admin portal</td><td><code>analytics</code>, <code>admin</code>, Recharts dashboards</td><td>Implemented in source</td></tr>
+      <tr><td>AI beauty concierge with fallback</td><td><code>ai</code> module (<code>gemini-2.5-flash</code>) + <code>AiChatWidget.tsx</code></td><td>Implemented in source</td></tr>
+      <tr><td>CI/CD &amp; cloud deployment config</td><td>GitHub Actions, <code>render.yaml</code>, <code>vercel.json</code></td><td>Configured; verify live</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">7.3 Discussion</h2>
+  <p>Replacing manual salon notebooks and informal messaging with a structured SaaS platform eliminates double-booking risks, improves transparency for both customers and staff, and saves owners hours of error-prone payroll math. Combining Prisma ORM with <code>Decimal.js</code> ensures strong referential and financial integrity, while keeping external integrations (Gemini, Cloudinary, SMTP) resilient with graceful fallback behavior prevents third-party outages from halting core booking operations.</p>
+
+  <h2 class="section-title">7.4 Project Limitations</h2>
+  <ol>
+    <li><strong>No Native Mobile Apps:</strong> Delivered as a responsive web application rather than standalone Android or iOS binaries.</li>
+    <li><strong>No Live Payment Gateway Webhooks:</strong> Payments are recorded manually in POS (Cash/Card/Online/Bank Transfer) rather than settled via JazzCash, EasyPaisa, or Stripe APIs.</li>
+    <li><strong>No SMS Reminder Integration:</strong> Notifications are currently in-app and SMTP-ready; automated Twilio/WhatsApp reminders are not implemented.</li>
+    <li><strong>No Inventory / Retail Management:</strong> Tracking shampoo, color, or retail product stock levels is outside current scope.</li>
+    <li><strong>Expanded Automated Test Coverage Needed:</strong> Automated unit tests exist for commissions; integration suites for booking concurrency and RBAC remain future work.</li>
+  </ol>
+  <div class="page-footer">17</div></div>
+<div class="page">
+  <h1 class="chapter-title">Chapter 8: Conclusion and Future Work</h1>
+  <h2 class="section-title">8.1 Conclusion</h2>
+  <p>SalonCraft (All-in-One Booking, Staff Scheduling &amp; Commission App) demonstrates a complete, modern engineering solution to the operational inefficiencies faced by independent salons and barbershops. Built with React 18, TypeScript, Tailwind CSS, Node.js, Express.js, Prisma ORM, and PostgreSQL 16, the platform centralizes multi-tenant salon management, conflict-free online appointment booking, staff shift scheduling, precision decimal commission calculation, POS payment recording, customer reviews, in-app notifications, analytics dashboards, and a safe Google Gemini AI assistant.</p>
+  <p>Supported by comprehensive weekly engineering documentation (Weeks 1–11), Jest unit tests for financial accuracy, GitHub Actions CI workflows, and cloud deployment blueprints for Vercel and Render, SalonCraft establishes a strong foundation for scalable commercial adoption in emerging markets.</p>
+
+  <h2 class="section-title">8.2 Future Work</h2>
+  <ol>
+    <li><strong>Mobile Applications:</strong> Build React Native or Flutter apps for customers and staff with push notifications.</li>
+    <li><strong>Local Payment Gateways:</strong> Integrate EasyPaisa, JazzCash, and card checkout webhooks for online prepayments and deposits.</li>
+    <li><strong>Automated SMS / WhatsApp Reminders:</strong> Dispatch appointment confirmations and 24-hour reminders to cut no-show rates.</li>
+    <li><strong>Inventory &amp; Retail POS:</strong> Track consumables, retail products, low-stock alerts, and supplier invoices.</li>
+    <li><strong>Full Test Automation:</strong> Add Supertest integration tests for auth, RBAC, booking concurrency, and frontend E2E tests (Playwright/Cypress).</li>
+    <li><strong>Urdu &amp; Bilingual UI:</strong> Add right-to-left (RTL) Urdu language support for broader local market accessibility.</li>
+    <li><strong>Advanced AI Forecasting:</strong> Use historical booking data to predict peak hours, optimize staffing, and flag churn risks.</li>
+  </ol>
+
+  <h2 class="section-title">8.3 Final Project Defense Plan</h2>
+  <p>During the final project defense, the following live demonstrations should be presented:</p>
+  <ol>
+    <li>Open the application (or deployed URL) and explain the landing page and multi-tenant architecture.</li>
+    <li>Demonstrate user registration and login with role-based routing across Customer, Staff, Owner, and Super Admin.</li>
+    <li>Create or inspect a salon profile, service catalogue (in PKR), and weekly staff schedule.</li>
+    <li>As a Customer, discover the salon, view conflict-free slots, and book an appointment.</li>
+    <li>Confirm that double-booking the same staff time slot is prevented.</li>
+    <li>As Staff/Owner, advance the appointment status to <code>COMPLETED</code> and verify automatic commission calculation.</li>
+    <li>Show commission approval/payout flow and POS payment recording.</li>
+    <li>Demonstrate owner analytics charts (Recharts), in-app notifications, and customer review replies.</li>
+    <li>Demonstrate the Google Gemini AI chat assistant (and safe fallback behavior).</li>
+    <li>Present the Super Admin portal, live Jest test run output, CI workflows, and database schema.</li>
+  </ol>
+  <div class="page-footer">18</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendices</h1>
+  <h1 class="chapter-title" style="margin-top:4mm;">Appendix A: Project Progress Summary</h1>
+
+  <h2 class="section-title">A.1 Requirements and Planning</h2>
+  <p>The initial phase identified operational pain points across independent Pakistani salons—double bookings, missed appointments, manual commission ledgers, no-shows, and lack of analytics. User personas (Ayesha Khan, Salon Owner; Bilal Raza, Customer), stakeholder maps, competitive positioning, and an IEEE Std 830-1998 compliant SRS were compiled in Weeks 1 and 2.</p>
+
+  <h2 class="section-title">A.2 System Design</h2>
+  <p>The architecture phase produced C4 model views (Context, Container, Component), three-tier architecture, Data Flow Diagrams (Level 0 and Level 1), sequence diagrams for booking and commission execution, security token lifecycle diagrams, a 14-table normalized ERD (3NF/BCNF), comprehensive data dictionary, and wireframes documented in Weeks 3 and 4.</p>
+
+  <h2 class="section-title">A.3 Development Progress</h2>
+  <p>Core engineering established the full-stack React 18 + Express + Prisma + PostgreSQL repository, implemented JWT access/refresh token authentication with RBAC (Week 5), and built the vertical slice connecting salon discovery, service catalogues, staff schedules, conflict-free appointment booking, and appointment status management (Week 6).</p>
+
+  <h2 class="section-title">A.4 Additional Development</h2>
+  <p>Subsequent phases delivered the working prototype smoke-test plan (Week 7), Google Gemini AI assistant with fallback messaging, Cloudinary CSP configuration, SMTP/Nodemailer password reset, and database-backed in-app notifications (Week 8), followed by the protected Super Admin portal, owner analytics charts via Recharts, and mobile-responsive UX polish (Week 9).</p>
+
+  <h2 class="section-title">A.5 Testing and Deployment</h2>
+  <p>Final technical phases documented the 18-case Jest unit test suite for <code>Decimal.js</code> commission arithmetic and security hardening review (Week 10), along with zero-cost cloud deployment blueprints (<code>frontend/vercel.json</code>, <code>render.yaml</code>), GitHub Actions CI workflows (<code>backend-ci.yml</code>, <code>frontend-ci.yml</code>), and the <code>/health</code> endpoint (Week 11).</p>
+  <div class="page-footer">19</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix B: System Architecture and API Documentation</h1>
+  <h2 class="section-title">B.1 Main System Modules</h2>
+  <div class="table-caption">Table B.1: System Modules</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:28%;">Module</th><th>Primary Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>auth</code></td><td>Registration, login, JWT refresh rotation, logout, profile &amp; password reset</td></tr>
+      <tr><td><code>salons</code></td><td>Multi-tenant salon onboarding, public discovery, slug lookup, management</td></tr>
+      <tr><td><code>services</code></td><td>Service catalogue CRUD, PKR pricing, duration, category grouping</td></tr>
+      <tr><td><code>staff</code></td><td>Employee profiles, weekly schedules, service assignments, staff dashboard</td></tr>
+      <tr><td><code>appointments</code></td><td>Conflict-free slot calculation, booking, cancellation, lifecycle status updates</td></tr>
+      <tr><td><code>commissions</code></td><td>Hierarchical rules, Decimal.js calculation engine, approval &amp; payout workflow</td></tr>
+      <tr><td><code>payments</code></td><td>POS payment recording (Cash/Card/Online/Bank) and refund processing</td></tr>
+      <tr><td><code>reviews</code></td><td>1–5 star customer ratings, owner replies, and visibility moderation</td></tr>
+      <tr><td><code>notifications</code></td><td>In-app notification persistence, unread counters, mark-read actions</td></tr>
+      <tr><td><code>analytics</code></td><td>Owner KPI dashboard, revenue chart, top services, staff performance</td></tr>
+      <tr><td><code>ai</code></td><td>Google Gemini 2.5 Flash chat &amp; salon recommendations with fallback</td></tr>
+      <tr><td><code>admin</code></td><td>Super Admin global stats, tenant salon CRUD, and platform user CRUD</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">B.2 API Endpoint Catalogue</h2>
+  <p class="muted">Mounted under <code>/api/v1</code> in <code>backend/src/app.ts</code> (plus <code>GET /health</code>).</p>
+  <div class="table-caption">Table B.2: Representative API Endpoint Catalogue</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:11%;">Method</th><th style="width:45%;">Endpoint</th><th>Purpose / Auth</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/health</code></td><td>API liveness check (Public)</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/register</code></td><td>Register customer or salon owner</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/login</code></td><td>Authenticate &amp; issue JWT pair</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/refresh</code></td><td>Rotate refresh token &amp; issue new access token</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/forgot-password</code></td><td>Request SMTP password-reset link</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/reset-password</code></td><td>Complete password reset</td></tr>
+      <tr><td>GET / PATCH</td><td><code>/api/v1/auth/me</code>, <code>/profile</code></td><td>View / update authenticated profile</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons</code></td><td>Public discovery / Create salon (Owner)</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/salons/:slug</code></td><td>Public salon details by slug</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons/:salonId/services</code></td><td>List / create services (Owner)</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons/:salonId/staff</code></td><td>List / onboard staff (Owner)</td></tr>
+      <tr><td>PUT</td><td><code>/api/v1/salons/:salonId/staff/:staffId/schedule</code></td><td>Configure weekly staff shift schedule</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/appointments/slots</code></td><td>Compute conflict-free booking slots</td></tr>
+      <tr><td>POST / GET</td><td><code>/api/v1/appointments</code>, <code>/my</code></td><td>Create booking / list customer bookings</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/appointments/:id/cancel</code></td><td>Customer cancellation</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/appointments/salon/:salonId/:id/status</code></td><td>Advance lifecycle status (Staff/Owner)</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons/:salonId/commissions/*</code></td><td>Rules, calculations, approval &amp; payout</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons/:salonId/payments/*</code></td><td>Record payments &amp; process refunds</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/v1/salons/:salonId/reviews</code></td><td>List / submit reviews &amp; owner replies</td></tr>
+      <tr><td>GET / PATCH</td><td><code>/api/v1/notifications/*</code></td><td>List alerts, unread count, mark read</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/salons/:salonId/analytics/*</code></td><td>Dashboard, revenue, services, staff metrics</td></tr>
+      <tr><td>POST / GET</td><td><code>/api/v1/ai/chat</code>, <code>/recommendations/:salonId</code></td><td>Gemini assistant (rate-limited)</td></tr>
+      <tr><td>GET / POST / PATCH / DELETE</td><td><code>/api/v1/admin/{stats,salons,users}</code></td><td>Super Admin platform console</td></tr>
+    </tbody>
+  </table>
+  <div class="page-footer">20</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix C: Database Schema</h1>
+  <p>The physical schema is defined in <code>backend/prisma/schema.prisma</code> for PostgreSQL 16. All primary keys use UUIDs to support safe multi-tenant distribution.</p>
+
+  <h2 class="section-title">C.1 Main Database Tables</h2>
+  <div class="table-caption">Table C.1: Database Tables (Prisma Models)</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:28%;">Table (<code>@@map</code>)</th><th style="width:24%;">Prisma Model</th><th>Primary Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td><code>User</code></td><td>User accounts, roles, bcrypt hashes, profile details</td></tr>
+      <tr><td><code>refresh_tokens</code></td><td><code>RefreshToken</code></td><td>Rotating JWT refresh tokens with expiration</td></tr>
+      <tr><td><code>salons</code></td><td><code>Salon</code></td><td>Multi-tenant salon profiles, ratings, business hours</td></tr>
+      <tr><td><code>salon_staff</code></td><td><code>SalonStaff</code></td><td>Staff membership, role, fallback commission rate</td></tr>
+      <tr><td><code>services</code></td><td><code>Service</code></td><td>Service catalogue, PKR pricing, duration, category</td></tr>
+      <tr><td><code>staff_services</code></td><td><code>StaffService</code></td><td>Staff-to-service qualification &amp; commission override</td></tr>
+      <tr><td><code>staff_schedules</code></td><td><code>StaffSchedule</code></td><td>Weekly operating shifts (Monday–Sunday)</td></tr>
+      <tr><td><code>appointments</code></td><td><code>Appointment</code></td><td>Bookings, time windows, status &amp; payment status</td></tr>
+      <tr><td><code>appointment_services</code></td><td><code>AppointmentService</code></td><td>Historical line-item snapshot per appointment</td></tr>
+      <tr><td><code>commission_rules</code></td><td><code>CommissionRule</code></td><td>Hierarchical percentage or fixed commission rules</td></tr>
+      <tr><td><code>commission_records</code></td><td><code>CommissionRecord</code></td><td>Idempotent calculated staff payout &amp; salon revenue</td></tr>
+      <tr><td><code>payments</code></td><td><code>Payment</code></td><td>POS transactions, method, status, reference ID</td></tr>
+      <tr><td><code>notifications</code></td><td><code>Notification</code></td><td>Persistent in-app alerts and read timestamps</td></tr>
+      <tr><td><code>reviews</code> / <code>audit_logs</code></td><td><code>Review</code> / <code>AuditLog</code></td><td>Customer ratings/replies &amp; security audit trail</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">C.2 Database Relationships</h2>
+  <div class="table-caption">Table C.2: Database Relationships</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:34%;">Relationship</th><th>Cardinality &amp; Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>USER</code> – <code>REFRESH_TOKEN</code></td><td>1:N — A user may hold multiple active refresh tokens across sessions.</td></tr>
+      <tr><td><code>USER</code> – <code>SALON</code></td><td>1:N — A salon owner can own one or more independent salon tenants.</td></tr>
+      <tr><td><code>SALON</code> – <code>SALON_STAFF</code> / <code>SERVICE</code></td><td>1:N — Each salon tenant manages its own staff roster and services.</td></tr>
+      <tr><td><code>SALON_STAFF</code> – <code>STAFF_SERVICE</code> – <code>SERVICE</code></td><td>M:N — Junction links qualified staff to services with overrides.</td></tr>
+      <tr><td><code>SALON_STAFF</code> – <code>STAFF_SCHEDULE</code></td><td>1:N — One shift record per staff member per day of week.</td></tr>
+      <tr><td><code>APPOINTMENT</code> – <code>COMMISSION_RECORD</code></td><td>1:1 — Unique <code>appointmentId</code> enforces commission idempotency.</td></tr>
+      <tr><td><code>APPOINTMENT</code> – <code>PAYMENT</code> / <code>REVIEW</code></td><td>1:1 — Each appointment maps to at most one payment and one review.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">C.3 Database Indexing &amp; C.4 Data Storage</h2>
+  <p>Indexes are declared on <code>users(email, role)</code>, <code>refresh_tokens(userId, token)</code>, <code>salons(ownerId, slug, city)</code>, <code>appointments(salonId, customerId, staffId, startTime, status)</code>, <code>commission_records(staffId, salonId, status, calculatedAt)</code>, <code>payments(salonId, status)</code>, <code>notifications(userId, isRead)</code>, and <code>audit_logs(userId, salonId, action, createdAt)</code>. Relational records reside in PostgreSQL 16; uploaded media URLs reference Cloudinary CDN assets.</p>
+  <div class="page-footer">21</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix D: Testing Reports</h1>
+  <h2 class="section-title">D.1 Functional Test Scenarios</h2>
+  <div class="table-caption">Table D.1: Functional Test Scenarios</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:9%;">ID</th><th style="width:36%;">Test Scenario</th><th style="width:35%;">Expected Result</th><th style="width:20%;">Status</th></tr></thead>
+    <tbody>
+      <tr><td>TC-01</td><td>Register &amp; login with valid credentials</td><td>JWT pair issued; user routed by role</td><td>To execute live</td></tr>
+      <tr><td>TC-02</td><td>Login with invalid password</td><td>HTTP 401 error message displayed</td><td>To execute live</td></tr>
+      <tr><td>TC-03</td><td>Refresh expired access token</td><td>Old refresh token rotated; new pair issued</td><td>To execute live</td></tr>
+      <tr><td>TC-04</td><td>Unauthorized role accesses admin route</td><td>HTTP 403 Forbidden returned</td><td>To execute live</td></tr>
+      <tr><td>TC-05</td><td>Owner creates salon &amp; PKR service</td><td>Records persisted with tenant <code>salonId</code></td><td>To execute live</td></tr>
+      <tr><td>TC-06</td><td>Owner configures staff shift &amp; service</td><td>Schedule saved; slots reflect shift hours</td><td>To execute live</td></tr>
+      <tr><td>TC-07</td><td>Customer books available slot</td><td>Appointment saved in <code>PENDING</code> state</td><td>To execute live</td></tr>
+      <tr><td>TC-08</td><td>Attempt overlapping double-booking</td><td>Request rejected (conflict prevention)</td><td>To execute live</td></tr>
+      <tr><td>TC-09</td><td>Advance appointment to <code>COMPLETED</code></td><td>CommissionRecord auto-generated once</td><td>To execute live</td></tr>
+      <tr><td>TC-10</td><td>Approve &amp; mark commission <code>PAID</code></td><td>Status transitions with timestamps saved</td><td>To execute live</td></tr>
+      <tr><td>TC-11</td><td>Record POS payment &amp; refund</td><td>Payment status &amp; appointment updated</td><td>To execute live</td></tr>
+      <tr><td>TC-12</td><td>AI chat without <code>GEMINI_API_KEY</code></td><td>Graceful fallback message returned</td><td>To execute live</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">D.2 Automated Unit Testing (Jest)</h2>
+  <p><code>backend/tests/unit/commission.test.ts</code> contains <strong>18 Jest unit test cases</strong> covering percentage commissions (40%, 35%, 0%, 100%), decimal prices, floating-point safety (<code>0.3 × 50% = 0.15</code>), negative/invalid rate rejection, revenue split invariants (<code>commission + revenue === price</code>), <code>roundMoney()</code> half-up rounding, bridal makeup PKR 15,000, multi-service totals, and fixed commission deductions. Run via:</p>
+  <pre class="tree">cd backend
+npm test
+npm run test:coverage</pre>
+
+  <h2 class="section-title">D.3 Security Verification</h2>
+  <div class="table-caption">Table D.2: Security Verification Matrix</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:28%;">Control</th><th>Implementation in SalonCraft</th></tr></thead>
+    <tbody>
+      <tr><td>Password Hashing</td><td><code>bcryptjs</code> via <code>backend/src/utils/bcrypt.ts</code></td></tr>
+      <tr><td>JWT Access / Refresh</td><td>Signed short-lived access tokens + DB-stored rotating refresh tokens</td></tr>
+      <tr><td>RBAC &amp; Tenant Isolation</td><td>Middleware role checks + <code>salonId</code> scoping across queries</td></tr>
+      <tr><td>HTTP Security Headers</td><td>Helmet CSP on API + Vercel headers (<code>nosniff</code>, <code>DENY</code>, <code>Referrer-Policy</code>)</td></tr>
+      <tr><td>Rate Limiting</td><td><code>express-rate-limit</code> on <code>/api/</code> and <code>aiRateLimit</code> on Gemini chat</td></tr>
+      <tr><td>SQLi / Input Safety</td><td>Prisma parameterized ORM queries + Zod runtime schema validation</td></tr>
+      <tr><td>Secret Protection</td><td>Environment variables via <code>dotenv</code>; Gemini key strictly backend-only</td></tr>
+    </tbody>
+  </table>
+  <div class="page-footer">22</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix E: User Manual</h1>
+  <p>This manual outlines how each user role operates the SalonCraft web interface.</p>
+
+  <h2 class="section-title">E.1 Customer Guide</h2>
+  <ol>
+    <li><strong>Sign Up / Login:</strong> Register using email, name, phone, and password, then sign in from the Login page.</li>
+    <li><strong>Discover Salons:</strong> Open <em>Salon Discovery</em> to browse active salons, compare ratings, and inspect service menus with PKR prices and durations.</li>
+    <li><strong>Book an Appointment:</strong> Select a salon, choose a service and preferred staff member, pick a date, and choose an available time slot generated by the system. Confirm to create your booking.</li>
+    <li><strong>Track, Cancel &amp; Review:</strong> Open the <em>Customer Dashboard</em> to view upcoming and past bookings, cancel upcoming appointments if needed, receive notifications via the bell icon, and submit 1–5 star reviews after completed visits.</li>
+    <li><strong>AI Beauty Assistant:</strong> Click the floating AI chat widget to ask grooming, aftercare, or salon FAQ questions.</li>
+  </ol>
+
+  <h2 class="section-title">E.2 Salon Owner / Manager Guide</h2>
+  <ol>
+    <li><strong>Create Salon:</strong> Sign in as a Salon Owner and complete <em>Create Salon</em> with business name, slug, city, address, contact info, and business hours.</li>
+    <li><strong>Manage Services:</strong> Open <em>Services</em> to add, edit, categorize, or deactivate services priced in PKR.</li>
+    <li><strong>Onboard Staff &amp; Schedules:</strong> Open <em>Staff</em> to add stylists/barbers, set default commission rates, assign qualified services, and define weekly Monday–Sunday shifts.</li>
+    <li><strong>Manage Appointments &amp; Payments:</strong> Open <em>Appointments</em> to confirm, start, complete, or mark no-shows, and record POS payments or refunds.</li>
+    <li><strong>Approve Commissions &amp; Payouts:</strong> Open <em>Commissions</em> to configure hierarchical rules, review automatically generated records, approve them, and mark payouts as paid.</li>
+    <li><strong>Monitor Analytics:</strong> Open <em>Analytics</em> to review revenue charts, top-performing services, and staff performance metrics.</li>
+  </ol>
+
+  <h2 class="section-title">E.3 Staff Member Guide</h2>
+  <ol>
+    <li><strong>View Schedule:</strong> Sign in and open the <em>Staff Dashboard</em> to review daily/weekly assigned appointments and working shifts.</li>
+    <li><strong>Update Appointment Status:</strong> Mark confirmed appointments as <code>IN_PROGRESS</code> when starting and <code>COMPLETED</code> when finished (triggering commission calculation).</li>
+    <li><strong>Track Earnings:</strong> Monitor personal calculated, approved, and paid commission records transparently.</li>
+  </ol>
+
+  <h2 class="section-title">E.4 Super Administrator Guide</h2>
+  <ol>
+    <li><strong>Access Admin Portal:</strong> Sign in with a <code>SUPER_ADMIN</code> account to access <code>AdminPortal.tsx</code>.</li>
+    <li><strong>Oversee Platform:</strong> Inspect global tenant and user statistics, verify or update salon tenants, and manage platform user accounts.</li>
+  </ol>
+  <div class="page-footer">23</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix F: Weekly Project Progress Summary</h1>
+  <div class="table-caption">Table F.1: Weekly Development Summary</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:12%;">Week</th><th style="width:32%;">Development Activity</th><th>Deliverable / Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Week 1</td><td>Personas &amp; Problem Statement</td><td>Industry pain points, stakeholder analysis, Ayesha &amp; Bilal personas</td></tr>
+      <tr><td>Week 2</td><td>Software Requirements Specification</td><td>IEEE 830 SRS, FR-01..FR-08 modules, NFRs, traceability matrix</td></tr>
+      <tr><td>Week 3</td><td>System Architecture &amp; Diagrams</td><td>C4 Context/Container/Component, sequence diagrams, JWT lifecycle</td></tr>
+      <tr><td>Week 4</td><td>Database Design &amp; Wireframes</td><td>14-model ERD, 3NF/BCNF proof, complete data dictionary</td></tr>
+      <tr><td>Week 5</td><td>Scaffolding &amp; Core Auth</td><td>React/Express/Prisma setup, bcrypt, JWT access/refresh rotation</td></tr>
+      <tr><td>Week 6</td><td>Core Business Logic &amp; Vertical Slice</td><td>Salon/service/staff/schedule CRUD &amp; conflict-free booking slice</td></tr>
+      <tr><td>Week 7</td><td>Prototype Demo &amp; Smoke Test</td><td>End-to-end user journey scope &amp; smoke-test plan template</td></tr>
+      <tr><td>Week 8</td><td>Integrations &amp; Error Fallbacks</td><td>Gemini 2.5 Flash fallback, Cloudinary CSP, SMTP, in-app alerts</td></tr>
+      <tr><td>Week 9</td><td>Admin Workstation &amp; UX Polish</td><td>Super Admin portal, Recharts analytics, responsive CSS polish</td></tr>
+      <tr><td>Week 10</td><td>Automated Testing &amp; Security Audit</td><td>18 Jest commission unit tests &amp; security controls audit</td></tr>
+      <tr><td>Week 11</td><td>Cloud Deployment &amp; CI/CD</td><td>Vercel config, Render blueprint, GitHub Actions CI, <code>/health</code></td></tr>
+      <tr><td>Week 12</td><td>Final Documentation &amp; Defense</td><td>Complete FYP Dossier compiling Weeks 1–11 &amp; source code</td></tr>
+    </tbody>
+  </table>
+
+  <h1 class="chapter-title" style="margin-top:8mm;">Appendix G: Source Code and Online Resources</h1>
+  <div class="table-caption">Table G.1: Project Resources</div>
+  <table class="academic compact">
+    <thead><tr><th style="width:32%;">Resource</th><th>Configuration / Reference</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend Framework</td><td>React 18 + Vite + TypeScript + Tailwind CSS + Radix UI</td></tr>
+      <tr><td>Backend Framework</td><td>Node.js 20 + Express.js + TypeScript</td></tr>
+      <tr><td>Database &amp; ORM</td><td>PostgreSQL 16 + Prisma ORM</td></tr>
+      <tr><td>AI &amp; Media Services</td><td>Google Gemini API (<code>gemini-2.5-flash</code>) &amp; Cloudinary CDN</td></tr>
+      <tr><td>Frontend Deployment Ref.</td><td><code>https://saloncraft.vercel.app</code> (via <code>frontend/vercel.json</code>)</td></tr>
+      <tr><td>Backend Deployment Ref.</td><td><code>https://saloncraft-api.onrender.com/api/v1</code> (via <code>render.yaml</code>)</td></tr>
+      <tr><td>CI/CD Workflows</td><td><code>.github/workflows/backend-ci.yml</code> &amp; <code>frontend-ci.yml</code></td></tr>
+      <tr><td>Automated Unit Tests</td><td><code>backend/tests/unit/commission.test.ts</code> (Jest)</td></tr>
+      <tr><td>Source Repository URL</td><td><em>[Insert GitHub repository URL prior to final submission]</em></td></tr>
+    </tbody>
+  </table>
+  <div class="page-footer">24</div></div>
+<div class="page">
+  <h1 class="chapter-title">Appendix H: AI-Assistance Disclosure</h1>
+  <p>AI-based tools were used as productivity and learning assistants during software development and documentation. Their purpose was to support drafting, clarify technical concepts, assist with debugging, and help organize technical reports cleanly.</p>
+  <div class="table-caption">Table H.1: AI Assistance by Task</div>
+  <table class="academic">
+    <thead><tr><th style="width:26%;">Task</th><th style="width:42%;">How AI Assistance Was Used</th><th>Verification Performed</th></tr></thead>
+    <tbody>
+      <tr><td>Requirements Documentation</td><td>Helped organize and format problem statements, personas, and SRS descriptions.</td><td>Reviewed against project scope and real feature modules.</td></tr>
+      <tr><td>System Design &amp; Diagrams</td><td>Assisted in drafting architectural explanations, C4 views, DFDs, and ERD summaries.</td><td>Cross-checked directly against <code>schema.prisma</code> and <code>app.ts</code>.</td></tr>
+      <tr><td>Code Development</td><td>Explained TypeScript, Prisma, Decimal.js, Express, and React implementation patterns.</td><td>Reviewed and integrated within the SalonCraft repository.</td></tr>
+      <tr><td>Debugging &amp; Refactoring</td><td>Assisted in diagnosing configuration issues, validation schemas, and API error handling.</td><td>Checked against source code behavior and type checks.</td></tr>
+      <tr><td>Testing Documentation</td><td>Helped structure Jest unit test scenarios and manual smoke-test checklists.</td><td>Verified against <code>commission.test.ts</code>; live run reserved for defense.</td></tr>
+      <tr><td>Dossier Compilation</td><td>Assisted in consolidating Weeks 1–11 deliverables and source code into this report.</td><td>Verified every claim separates implemented code from unverified live metrics.</td></tr>
+    </tbody>
+  </table>
+  <p>All AI-assisted drafts were treated strictly as supporting material and verified against the actual SalonCraft source code and documentation. No test pass counts, coverage percentages, or live production uptime metrics are claimed without supporting execution evidence.</p>
+  <div class="page-footer">25</div></div>
+</body>
+</html>
