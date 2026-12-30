@@ -8,7 +8,7 @@ import rateLimit from 'express-rate-limit';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { notFoundHandler } from './middleware/errorHandler';
-import { connectDatabase, disconnectDatabase } from './config/database';
+import { connectDatabase, disconnectDatabase, prisma } from './config/database';
 
 // Route imports
 import authRoutes          from './modules/auth/auth.routes';
@@ -93,12 +93,27 @@ if (env.NODE_ENV === 'development') {
 // ===========================
 // Health Check
 // ===========================
-app.get('/health', (_req, res) => {
+app.get('/health', async (_req, res) => {
+  let database = 'connected';
+  let dbCode: string | undefined;
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    await prisma.user.count();
+  } catch (err: unknown) {
+    database = 'error';
+    if (err && typeof err === 'object' && 'code' in err && typeof (err as { code: unknown }).code === 'string') {
+      dbCode = (err as { code: string }).code;
+    } else if (err instanceof Error) {
+      dbCode = err.name;
+    }
+  }
   res.status(200).json({
     success: true,
     message: 'SalonCraft API is running',
     version: env.API_VERSION,
     environment: env.NODE_ENV,
+    database,
+    ...(dbCode ? { dbCode } : {}),
     timestamp: new Date().toISOString(),
   });
 });
