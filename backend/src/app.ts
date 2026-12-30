@@ -145,15 +145,17 @@ async function startServer(): Promise<void> {
   }
 }
 
-void startServer();
+if (!process.env.VERCEL) {
+  void startServer();
 
-for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.on(signal, () => {
-    server.close(async () => {
-      await disconnectDatabase();
-      process.exit(0);
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.on(signal, () => {
+      server.close(async () => {
+        await disconnectDatabase();
+        process.exit(0);
+      });
     });
-  });
+  }
 }
 
 export default app;
