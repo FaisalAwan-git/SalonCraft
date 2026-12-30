@@ -44,8 +44,11 @@ function validateEnv(): Env {
   const result = envSchema.safeParse(process.env);
 
   if (!result.success) {
-    console.error('❌ Invalid environment variables:');
-    console.error(result.error.format());
+    const details = JSON.stringify(result.error.format());
+    console.error('❌ Invalid environment variables:', details);
+    if (process.env.VERCEL) {
+      throw new Error(`Invalid environment variables: ${details}`);
+    }
     process.exit(1);
   }
 
