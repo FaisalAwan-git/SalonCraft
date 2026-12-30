@@ -26,6 +26,9 @@ import adminRoutes         from './modules/admin/admin.routes';
 
 const app = express();
 
+// Trust Vercel / reverse proxy headers (required for express-rate-limit)
+app.set('trust proxy', 1);
+
 // ===========================
 // Security Middleware
 // ===========================
@@ -41,13 +44,28 @@ app.use(helmet({
   },
 }));
 
-// CORS configuration
-app.use(cors({
-  origin: env.FRONTEND_URL,
+// CORS configuration (supports comma-separated origins, strips trailing slashes)
+const allowedOrigins = env.FRONTEND_URL.split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no Origin header (health checks, curl, mobile apps)
+    if (!origin) return callback(null, true);
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Rate limiting
 const limiter = rateLimit({

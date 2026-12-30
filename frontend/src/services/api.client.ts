@@ -1,6 +1,7 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE_URL = rawApiUrl || (import.meta.env.DEV ? 'http://localhost:5000/api/v1' : '/api/v1');
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,

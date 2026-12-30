@@ -20,7 +20,25 @@ const envSchema = z.object({
 
   BCRYPT_SALT_ROUNDS: z.string().transform(Number).default('12'),
 
-  FRONTEND_URL: z.string().url().default('http://localhost:5173'),
+  FRONTEND_URL: z
+    .string()
+    .default('http://localhost:5173')
+    .refine(
+      (value) =>
+        value
+          .split(',')
+          .map((u) => u.trim())
+          .filter(Boolean)
+          .every((u) => {
+            try {
+              new URL(u);
+              return true;
+            } catch {
+              return false;
+            }
+          }),
+      'FRONTEND_URL must be a valid URL or comma-separated list of valid URLs'
+    ),
 
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
